@@ -51,7 +51,10 @@ header {
 .shift-badge-header { background: #2563eb; color: #fff; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 900; direction: ltr; display: inline-block; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2); }
 .last-update-pill { background: rgba(255,255,255,0.14); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22); padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
 .overlap-pill { background: #f59e0b; color: #0f172a; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; display: none; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .theme-toggle { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 6px; border-radius: 50%; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; backdrop-filter: blur(5px); flex-shrink: 0; }
+.theme-toggle.active-compact { background: #10b981; border-color: #34d399; box-shadow: 0 0 12px rgba(16, 185, 129, 0.55); }
 
 #clock { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.85); text-align: left; max-width: 800px; margin: 12px auto 0; direction: ltr; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 .status-chips { display: flex; align-items: center; gap: 8px; direction: rtl; }
@@ -69,6 +72,37 @@ main { max-width: 800px; margin: 0 auto; padding: 0 16px; }
 .kpi-card { background: var(--surface); padding: 12px 6px; text-align: center; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: 0.3s; }
 .kpi-card b { display: block; font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 2px; }
 .kpi-card span { font-size: 11px; color: var(--text-muted); font-weight: 800; }
+
+/* أنماط الوضع المختصر للرحلات */
+#compact-view-panel { display: none; }
+body.compact-mode #compact-view-panel { display: block; }
+body.compact-mode #add-section,
+body.compact-mode #full-active-panel,
+body.compact-mode #done-panel,
+body.compact-mode #reports-panel { display: none !important; }
+
+.compact-list { display: flex; flex-direction: column; gap: 8px; }
+.compact-row {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.compact-row.late { border-right: 5px solid var(--late); background: var(--late-bg); }
+.compact-row.early { border-right: 5px solid var(--early); }
+.compact-row-main { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.compact-flight-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.compact-flight-code { font-size: 18px; font-weight: 900; color: var(--primary); direction: ltr; letter-spacing: 0.6px; }
+.compact-dep-time { font-size: 13px; font-weight: 900; color: var(--text-main); background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; border-radius: 7px; direction: ltr; }
+.compact-stats { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.compact-bus-pill { font-size: 12px; font-weight: 900; color: var(--text-main); background: var(--surface); border: 1px solid var(--border); padding: 4px 8px; border-radius: 7px; }
+.compact-pax-pill { font-size: 13px; font-weight: 900; color: #fff; background: var(--accent); padding: 4px 9px; border-radius: 7px; direction: ltr; }
+.compact-sub-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: var(--text-muted); flex-wrap: wrap; }
+.compact-back-btn { font-size: 12px; font-weight: 900; color: var(--accent); background: var(--normal-bg); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--accent); }
 
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 15px; box-shadow: var(--shadow-md); transition: 0.3s; }
 .panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 15px; }
@@ -229,9 +263,12 @@ body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffff
         <span id="overlap-badge" class="overlap-pill">ساعة تسليم</span>
       </p>
     </div>
-    <div>
+    <div class="header-actions">
+      <button id="compact-toggle-btn" class="theme-toggle" onclick="toggleCompactMode()" title="الوضع المختصر للرحلات">
+        <svg viewBox="0 0 24 24" style="margin:0; width:20px; height:20px;"><path d="M4 6h16v2.2H4V6zm0 4.9h16v2.2H4v-2.2zm0 4.9h16V18H4v-2.2z"/></svg>
+      </button>
       <button class="theme-toggle" onclick="toggleTheme()" title="تغيير المظهر">
-        <svg viewBox="0 0 24 24" style="margin:0; width:22px; height:22px;"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg viewBox="0 0 24 24" style="margin:0; width:20px; height:20px;"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
       </button>
     </div>
   </div>
@@ -251,6 +288,15 @@ body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffff
     <div class="kpi-card"><b id="kflight">0</b><span>الرحلات</span></div>
     <div class="kpi-card"><b id="klate">0</b><span>متأخر</span></div>
   </div>
+
+  <!-- الوضع المختصر للرحلات (للقراءة السريعة بدون تعديل) -->
+  <section class="panel" id="compact-view-panel">
+    <div class="panel-header">
+      <h2>ملخص الرحلات النشطة</h2>
+      <button type="button" class="compact-back-btn" onclick="toggleCompactMode()">الوضع الكامل ↩</button>
+    </div>
+    <div id="compact-flights-list" class="compact-list"></div>
+  </section>
 
   <section class="panel" id="add-section">
     <div class="panel-header">
@@ -277,7 +323,7 @@ body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffff
     </form>
   </section>
 
-  <section class="panel" style="padding:20px 16px;">
+  <section class="panel" id="full-active-panel" style="padding:20px 16px;">
     <div class="filters" id="filters">
       <button data-f="all" class="active" onclick="setFilter('all')">الكل</button>
       <button data-f="late" onclick="setFilter('late')">المتأخرة</button>
@@ -286,7 +332,7 @@ body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffff
     <div id="active"></div>
   </section>
 
-  <details class="panel">
+  <details class="panel" id="done-panel">
     <summary class="panel-header">
       <h2>سجل المغادرة (الأحدث في الأعلى)</h2>
       <span class="panel-badge" id="donecount">0</span>
@@ -297,7 +343,7 @@ body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffff
     <div id="done"></div>
   </details>
 
-  <details class="panel">
+  <details class="panel" id="reports-panel">
     <summary class="panel-header"><h2>التقارير اليومية الرسمية</h2></summary>
 
     <div class="status-box">
@@ -368,6 +414,14 @@ const mySessionId = String(Date.now()) + Math.random().toString(36).slice(2);
 const pageLoadTime = Date.now();
 
 const $=id=>document.getElementById(id);
+
+// ----------------- تبديل الوضع المختصر للرحلات -----------------
+window.toggleCompactMode = function() {
+  const isCompact = document.body.classList.toggle('compact-mode');
+  const btn = $('compact-toggle-btn');
+  if (btn) btn.classList.toggle('active-compact', isCompact);
+  showToast(isCompact ? 'تم تفعيل الوضع المختصر للرحلات' : 'تم العودة للوضع الكامل');
+};
 
 // ----------------- إجبار إدخال الوقت بنظام 24 ساعة (00:00 - 23:59) -----------------
 function toEnDigits(str) {
@@ -932,12 +986,54 @@ function render(){
 
   $('flight-list').innerHTML = [...new Set(allActive.map(b=>b.flight))].map(f=>`<option value="${esc(f)}">`).join('');
 
+  // تجهيز جميع مجموعات الرحلات النشطة ومرتبة (المتأخرة أولاً ثم الأقرب إقلاعاً)
+  const allActiveGroups = groupBy(allActive).sort((a, b) => {
+    const aLate = a.some(x => classification(x) === 'late') ? 0 : 1;
+    const bLate = b.some(x => classification(x) === 'late') ? 0 : 1;
+    if (aLate !== bLate) return aLate - bLate;
+    return dep(a[0]) - dep(b[0]);
+  });
+
+  // عرض القائمة المختصرة (للقراءة السريعة بدون أي أزرار تعديل)
+  $('compact-flights-list').innerHTML = allActiveGroups.length ? allActiveGroups.map(g => {
+    const b = g[0];
+    const basePax = g.reduce((sum, x) => sum + Number(x.pax || 0), 0);
+    const allExtras = g.flatMap(x => Array.isArray(x.extra) ? x.extra : []);
+    const sharedPills = allExtras.map(x => `<span class="shared-mini-pill">+ ${esc(x.flight)} (${x.pax})</span>`).join(' ');
+    const paxDetail = g.length > 1 ? `تفصيل الباصات: (${g.map(x => x.pax).join(' + ')})` : '';
+    const hasLate = g.some(x => classification(x) === 'late');
+    const hasEarly = !hasLate && g.every(x => classification(x) === 'early');
+    const rowCls = hasLate ? 'late' : (hasEarly ? 'early' : '');
+    const remMs = dep(b) - Date.now();
+    const isUrgent = remMs > 0 && remMs <= 7200000;
+
+    return `<div class="compact-row ${rowCls}">
+      <div class="compact-row-main">
+        <div class="compact-flight-info">
+          <span class="compact-flight-code">${esc(b.flight)}</span>
+          <span class="compact-dep-time">${esc(b.time)}</span>
+          ${isUrgent ? '<span class="urgent-pill">⚠️ قريب</span>' : ''}
+        </div>
+        <div class="compact-stats">
+          <span class="compact-bus-pill">${g.length} باص</span>
+          <span class="compact-pax-pill">${basePax} راكب</span>
+        </div>
+      </div>
+      <div class="compact-sub-row">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          ${paxDetail ? `<span style="direction:ltr;">${paxDetail}</span>` : ''}
+          ${sharedPills}
+        </div>
+        <span class="flight-countdown ${isUrgent || hasLate ? 'urgent' : ''}" data-live="${esc(b.id)}" style="font-size:11px; font-weight:900; padding:2px 8px; border-radius:6px; background:var(--surface); border:1px solid var(--border);">${until(b)}</span>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty-msg">لا توجد رحلات نشطة حالياً في هذا الشفت.</div>';
+
   let filteredActive = allActive;
   if(currentFilter === 'late') filteredActive = allActive.filter(b => classification(b) === 'late');
   if(currentFilter === 'shared') filteredActive = allActive.filter(b => (b.extra||[]).length > 0);
   const groups = groupBy(filteredActive);
 
-  // ترتيب الرحلات بحيث تكون المتأخرة دائماً في الأعلى، ثم حسب الأقرب إقلاعاً
   groups.sort((a, b) => {
     const aLate = a.some(x => classification(x) === 'late') ? 0 : 1;
     const bLate = b.some(x => classification(x) === 'late') ? 0 : 1;
