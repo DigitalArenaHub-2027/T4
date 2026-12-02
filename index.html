@@ -84,7 +84,6 @@ details.panel[open] summary::after { content: "▲"; }
 .form-field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .form-field label { font-size: 13px; font-weight: 900; color: var(--text-muted); }
 .form-input { width: 100%; max-width: 100%; height: 52px; border: 2px solid var(--border); border-radius: var(--radius-md); padding: 0 16px; font-size: 18px; font-weight: 900; text-align: center; color: var(--text-main); background: var(--input-bg); box-sizing: border-box; -webkit-appearance: none; appearance: none; direction: ltr; transition: 0.3s; margin: 0; }
-input[type="time"] { direction: rtl; }
 .form-input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
 .form-input::placeholder { color: #94a3b8; font-weight: 700; opacity: 0.8; }
 
@@ -111,11 +110,11 @@ body.dark-theme .filters button.active { background: var(--accent); color: #fff;
 details.bus-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: 0.3s; }
 details.bus-card.late { border-right: 5px solid var(--late); }
 details.bus-card.early { border-right: 5px solid var(--early); }
-details.bus-card.normal { border-right: 5px solid var(--normal); }
+details.bus-card.normal { border-right: 1px solid var(--border); }
 .bus-summary::-webkit-details-marker { display: none; }
 .bus-status.late { background: var(--late-bg); color: var(--late); }
 .bus-status.early { background: var(--early-bg); color: var(--early); }
-.bus-status.normal { background: var(--normal-bg); color: var(--normal); }
+.bus-status.normal { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
 
 .shared-mini-pill { font-size: 11px; font-weight: 900; background: var(--shared-bg); color: var(--shared); border: 1px dashed var(--shared); padding: 2px 6px; border-radius: 6px; direction: ltr; display: inline-block; }
 
@@ -199,15 +198,15 @@ body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffff
 <div id="edit-flight-modal" class="modal-overlay">
   <div class="modal-box">
     <h3>تعديل بيانات الرحلة ✎</h3>
-    <p>يمكنك تصحيح رقم الرحلة أو وقت الإقلاع لجميع باصات هذه الرحلة مباشرة:</p>
+    <p>يمكنك تصحيح رقم الرحلة أو وقت الإقلاع بنظام 24 ساعة مباشرة:</p>
     <div class="form-grid" style="text-align:right; margin-bottom:16px;">
       <div class="form-field">
         <label>رقم الرحلة</label>
         <input id="edit-flight-input" class="form-input" maxlength="14" autocapitalize="characters">
       </div>
       <div class="form-field">
-        <label>وقت الإقلاع الصحيح</label>
-        <input id="edit-time-input" type="time" class="form-input">
+        <label>وقت الإقلاع (24 ساعة)</label>
+        <input id="edit-time-input" type="text" inputmode="numeric" maxlength="5" placeholder="14:30" class="form-input" autocomplete="off">
       </div>
       <div class="form-field" id="edit-pax-wrapper" style="display:none;">
         <label>عدد ركاب هذا الباص</label>
@@ -266,8 +265,8 @@ body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffff
           <datalist id="flight-list"></datalist>
         </div>
         <div class="form-field">
-          <label>وقت الإقلاع</label>
-          <input id="time" type="time" class="form-input" required>
+          <label>وقت الإقلاع (نظام 24 ساعة)</label>
+          <input id="time" type="text" inputmode="numeric" maxlength="5" placeholder="مثال: 14:30" class="form-input" required autocomplete="off">
         </div>
         <div class="form-field">
           <label>عدد الركاب</label>
@@ -370,10 +369,58 @@ const pageLoadTime = Date.now();
 
 const $=id=>document.getElementById(id);
 
-// ----------------- محرك GPS بنطاق 2000 متر (بدون إظهار أرقام المسافة) -----------------
+// ----------------- إجبار إدخال الوقت بنظام 24 ساعة (00:00 - 23:59) -----------------
+function toEnDigits(str) {
+  return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+
+function normalize24hTime(raw) {
+  const s = toEnDigits(raw).trim();
+  const colonMatch = s.match(/^(\d{1,2}):(\d{2})$/);
+  let h, m;
+  if (colonMatch) {
+    h = Number(colonMatch[1]);
+    m = Number(colonMatch[2]);
+  } else {
+    const digits = s.replace(/\D/g, '');
+    if (digits.length === 4) {
+      h = Number(digits.slice(0, 2));
+      m = Number(digits.slice(2, 4));
+    } else if (digits.length === 3) {
+      h = Number(digits.slice(0, 1));
+      m = Number(digits.slice(1, 3));
+    } else {
+      return null;
+    }
+  }
+  if (!Number.isInteger(h) || !Number.isInteger(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+
+function attach24hInputFormatter(el) {
+  if (!el) return;
+  el.addEventListener('input', () => {
+    const digits = toEnDigits(el.value).replace(/\D/g, '').slice(0, 4);
+    if (digits.length > 2) {
+      el.value = digits.slice(0, 2) + ':' + digits.slice(2);
+    } else {
+      el.value = digits;
+    }
+  });
+  el.addEventListener('blur', () => {
+    const formatted = normalize24hTime(el.value);
+    if (formatted) el.value = formatted;
+  });
+}
+
+attach24hInputFormatter($('time'));
+attach24hInputFormatter($('edit-time-input'));
+// ----------------------------------------------------------------------------------
+
+// ----------------- محرك GPS بنطاق 1400 متر (بدون إظهار أرقام المسافة) -----------------
 const GEOFENCE_LAT = 21.6610403;
 const GEOFENCE_LNG = 39.1550750;
-const GEOFENCE_RADIUS_M = 2000;
+const GEOFENCE_RADIUS_M = 1400;
 
 let gpsState = { inside: false, distance: null, accuracy: null, status: 'wait', lastGoodTs: 0 };
 let gpsWatchId = null;
@@ -425,7 +472,6 @@ function onGpsSuccess(pos) {
   const dist = calcDistanceMeters(pos.coords.latitude, pos.coords.longitude, GEOFENCE_LAT, GEOFENCE_LNG);
   const acc = Math.round(pos.coords.accuracy || 0);
 
-  // تجاهل القراءات الضعيفة المفاجئة من أبراج الشبكة إذا التقطنا موقعاً داخل النطاق خلال آخر 3 دقائق
   if (acc > 1000 && gpsState.inside && (Date.now() - gpsState.lastGoodTs) < 180000) {
     return;
   }
@@ -714,7 +760,7 @@ function classification(b){
   if(d > 21600000) return 'early';
   return 'normal';
 }
-function classLabel(c){ return c==='late'?'متأخر':c==='early'?'مبكر':'عادي'; }
+function classLabel(c){ return c==='late'?'متأخر':c==='early'?'مبكر':'في الوقت'; }
 function total(b){return Number(b.pax||0)+(Array.isArray(b.extra)?b.extra:[]).reduce((a,x)=>a+Number(x.pax||0),0)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function newId(){return String(Date.now())+Math.random().toString(36).slice(2)}
@@ -760,9 +806,9 @@ window.openEditFlightModal = function(busId, isSingleBus = false) {
 window.saveFlightEdit = function() {
   if (!requireInsideGeofence() || !editingFlightContext) return;
   const newFlight = $('edit-flight-input').value.trim().toUpperCase().replace(/\s+/g, '');
-  const newTime = $('edit-time-input').value.trim();
-  if (!/^[A-Z0-9-\u0600-\u06FF]{2,14}$/.test(newFlight) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(newTime)) {
-    showToast('تأكد من صحة رقم الرحلة أو وقت الإقلاع', true); return;
+  const newTime = normalize24hTime($('edit-time-input').value);
+  if (!/^[A-Z0-9-\u0600-\u06FF]{2,14}$/.test(newFlight) || !newTime) {
+    showToast('أدخل رقم الرحلة ووقت الإقلاع بنظام 24 ساعة (مثال 14:30)', true); return;
   }
   if (editingFlightContext.isSingleBus) {
     const newPax = Number($('edit-pax-input').value);
@@ -891,6 +937,14 @@ function render(){
   if(currentFilter === 'shared') filteredActive = allActive.filter(b => (b.extra||[]).length > 0);
   const groups = groupBy(filteredActive);
 
+  // ترتيب الرحلات بحيث تكون المتأخرة دائماً في الأعلى، ثم حسب الأقرب إقلاعاً
+  groups.sort((a, b) => {
+    const aLate = a.some(x => classification(x) === 'late') ? 0 : 1;
+    const bLate = b.some(x => classification(x) === 'late') ? 0 : 1;
+    if (aLate !== bLate) return aLate - bLate;
+    return dep(a[0]) - dep(b[0]);
+  });
+
   $('kbus').textContent = allActive.length;
   $('kpax').textContent = allActive.reduce((a,b)=>a+total(b),0);
   $('kflight').textContent = new Set(allActive.flatMap(b=>[b.flight,...(b.extra||[]).map(x=>x.flight)])).size;
@@ -903,11 +957,12 @@ function render(){
     const basePax = g.reduce((a,x)=>a+Number(x.pax||0),0);
     const allExtras = g.flatMap(x => Array.isArray(x.extra) ? x.extra : []);
     const headerSharedHtml = allExtras.map(x => `<span class="shared-mini-pill">+ ${esc(x.flight)} (${x.pax})</span>`).join(' ');
+    const hasLate = g.some(x => classification(x) === 'late');
     const remMs = dep(b) - Date.now();
     const isUrgent = remMs > 0 && remMs <= 7200000;
 
-    return `<div class="flight-block ${isUrgent ? 'urgent-block' : ''}" data-flight-block="${esc(b.id)}">
-      <div style="background:var(--surface); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); border-right:4px solid ${isUrgent ? 'var(--late)' : 'var(--accent)'};">
+    return `<div class="flight-block ${isUrgent || hasLate ? 'urgent-block' : ''}" data-flight-block="${esc(b.id)}">
+      <div style="background:var(--surface); padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); border-right:4px solid ${isUrgent || hasLate ? 'var(--late)' : 'var(--accent)'};">
         <div class="editable-header" data-action="edit-flight-group" data-id="${esc(b.id)}" style="display:flex; flex-direction:column; gap:4px; flex:1;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="font-size:18px; font-weight:900; color:var(--primary); direction:ltr; letter-spacing:1px;">${esc(b.flight)}</span>
@@ -920,7 +975,7 @@ function render(){
             إقلاع: <b style="color:var(--text-main); margin-right:4px; font-size:13px; direction:ltr; display:inline-block; text-decoration:underline dotted var(--accent);">${esc(b.time)}</b> | إجمالي الباصات: <span style="direction:ltr; display:inline-block;">${g.length}</span>
           </div>
         </div>
-        <div class="flight-countdown ${isUrgent ? 'urgent' : ''}" data-live="${esc(b.id)}" style="font-size:13px; font-weight:900; color:var(--normal); background:var(--normal-bg); padding:6px 12px; border-radius:8px; border:1px solid var(--normal); flex-shrink:0;">${until(b)}</div>
+        <div class="flight-countdown ${isUrgent || hasLate ? 'urgent' : ''}" data-live="${esc(b.id)}" style="font-size:13px; font-weight:900; color:var(--normal); background:var(--normal-bg); padding:6px 12px; border-radius:8px; border:1px solid var(--normal); flex-shrink:0;">${until(b)}</div>
       </div>
       <div class="buses-container">${g.map((x,i)=>busCard(x,i)).join('')}</div>
       <button class="add-bus-btn" data-action="addsame" data-id="${esc(b.id)}">+ إضافة باص لهذه الرحلة</button>
@@ -1009,7 +1064,7 @@ function tick(){
     if(b){
       el.textContent=until(b);
       const rem = dep(b) - Date.now();
-      el.classList.toggle('urgent', rem > 0 && rem <= 7200000);
+      el.classList.toggle('urgent', (rem > 0 && rem <= 7200000) || classification(b) === 'late');
     }
   });
   document.querySelectorAll('[data-wait]').forEach(el=>{
@@ -1223,8 +1278,13 @@ db.ref('buses').on('value', (snapshot) => {
 $('entry').addEventListener('submit',e=>{
   e.preventDefault(); startBackgroundKeepAlive();
   if (!requireInsideGeofence()) return;
-  const flight=$('flight').value.trim().toUpperCase().replace(/\s+/g,''),time=$('time').value,pax=Number($('pax').value);
-  if(!/^[A-Z0-9-\u0600-\u06FF]{2,14}$/.test(flight)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!Number.isInteger(pax)||pax<1||pax>150){ showToast('تأكد من صحة البيانات المدخلة', true); return; }
+  const flight=$('flight').value.trim().toUpperCase().replace(/\s+/g,'');
+  const time=normalize24hTime($('time').value);
+  const pax=Number($('pax').value);
+  if(!/^[A-Z0-9-\u0600-\u06FF]{2,14}$/.test(flight)||!time||!Number.isInteger(pax)||pax<1||pax>150){
+    showToast('تأكد من البيانات وأدخل وقت الإقلاع بنظام 24 ساعة (مثال: 14:30)', true);
+    return;
+  }
 
   const isDuplicate = buses.some(b =>
     !b.done &&
@@ -1268,7 +1328,7 @@ function action(e){
   else if(a==='addsame'){
     const val=prompt('باص إضافي للرحلة '+b.flight+'\nأدخل عدد الركاب:');
     if(val===null)return;
-    const pax=Number(val.trim());
+    const pax=Number(toEnDigits(val).trim());
     if(!Number.isInteger(pax)||pax<1||pax>150){showToast('رقم غير صحيح', true);return;}
     const newBus = {id:newId(),flight:b.flight,time:b.time,pax,departure:dep(b),createdAt:Date.now(),done:false,extra:[], addedBy: mySessionId, shift: activeShift};
     notifiedBusIds.add(String(newBus.id));
@@ -1279,27 +1339,32 @@ function action(e){
     const f=prompt('رقم الرحلة المشتركة:');if(f===null)return;
     const flight=f.trim().toUpperCase().replace(/\s+/g,'');
     if(!/^[A-Z0-9-\u0600-\u06FF]{2,18}$/.test(flight)){showToast('رقم غير صحيح', true);return;}
-    const time=prompt('وقت إقلاع الرحلة المشتركة (مثال 15:30):');if(time===null)return;
-    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time.trim())){showToast('وقت غير صحيح', true);return;}
+    const timeRaw=prompt('وقت إقلاع الرحلة المشتركة بنظام 24 ساعة (مثال 15:30 أو 1530):');if(timeRaw===null)return;
+    const time=normalize24hTime(timeRaw);
+    if(!time){showToast('الوقت غير صحيح (استخدم نظام 24 ساعة)', true);return;}
     const val=prompt('عدد الركاب للرحلة المشتركة:');if(val===null)return;
-    const pax=Number(val.trim());
+    const pax=Number(toEnDigits(val).trim());
     if(!Number.isInteger(pax)||pax<1||pax>150){showToast('عدد غير صحيح', true);return;}
     if(!b.extra) b.extra = [];
-    b.extra.push({flight,time:time.trim(),pax,departure:departure(time.trim(),created(b)),createdAt:Date.now()});
+    b.extra.push({flight,time,pax,departure:departure(time,created(b)),createdAt:Date.now()});
     showToast('تمت إضافة الرحلة المشتركة ✓');
   }
   else if(a==='removeextra'){ if(!confirm('حذف الرحلة المشتركة؟'))return; b.extra.splice(Number(btn.dataset.index),1); showToast('تم حذف المشترك ✓'); }
   else if(a==='done'){ pendingDoneBusId = b.id; $('dest-modal').style.display = 'flex'; return; }
   else if(a==='restore'){ b.done=false; delete b.doneAt; delete b.destination; showToast('تم إرجاع ' + b.flight + ' للفرز ✓'); }
   else if(a==='edit-entry'){
-    const t = prompt('أدخل وقت الدخول الصحيح (مثال 14:30):');
-    if(t && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.trim())){ const [h, m] = t.trim().split(':').map(Number); const d = new Date(created(b)); d.setHours(h, m, 0, 0); b.createdAt = d.getTime(); showToast('تم تعديل وقت الدخول ✓'); }
-    else if(t!==null) { showToast('تنسيق الوقت غير صحيح', true); return; }
+    const tRaw = prompt('أدخل وقت الدخول بنظام 24 ساعة (مثال 14:30 أو 1430):');
+    if(tRaw === null) return;
+    const t = normalize24hTime(tRaw);
+    if(t){ const [h, m] = t.split(':').map(Number); const d = new Date(created(b)); d.setHours(h, m, 0, 0); b.createdAt = d.getTime(); showToast('تم تعديل وقت الدخول ✓'); }
+    else { showToast('تنسيق الوقت غير صحيح (نظام 24 ساعة)', true); return; }
   }
   else if(a==='edit-exit'){
-    const t = prompt('أدخل وقت الخروج الصحيح (مثال 14:30):');
-    if(t && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.trim())){ const [h, m] = t.trim().split(':').map(Number); const d = new Date(b.doneAt || Date.now()); d.setHours(h, m, 0, 0); b.doneAt = d.getTime(); showToast('تم تعديل وقت الخروج ✓'); }
-    else if(t!==null) { showToast('تنسيق الوقت غير صحيح', true); return; }
+    const tRaw = prompt('أدخل وقت الخروج بنظام 24 ساعة (مثال 14:30 أو 1430):');
+    if(tRaw === null) return;
+    const t = normalize24hTime(tRaw);
+    if(t){ const [h, m] = t.split(':').map(Number); const d = new Date(b.doneAt || Date.now()); d.setHours(h, m, 0, 0); b.doneAt = d.getTime(); showToast('تم تعديل وقت الخروج ✓'); }
+    else { showToast('تنسيق الوقت غير صحيح (نظام 24 ساعة)', true); return; }
   }
   db.ref('buses/' + b.id).set(b);
 }
