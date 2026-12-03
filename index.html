@@ -73,7 +73,7 @@ main { max-width: 800px; margin: 0 auto; padding: 0 16px; }
 .kpi-card b { display: block; font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 2px; }
 .kpi-card span { font-size: 11px; color: var(--text-muted); font-weight: 800; }
 
-/* أنماط الوضع المختصر للرحلات - مطابقة للتصميم المطلوب */
+/* أنماط الوضع المختصر للرحلات */
 #compact-view-panel { display: none; padding: 14px 12px; }
 body.compact-mode #compact-view-panel { display: block; }
 body.compact-mode #add-section,
@@ -319,28 +319,31 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
 .modal-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(15, 23, 42, 0.85); z-index: 9999; display: none; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px); }
 .modal-box { background: var(--surface); padding: 25px 20px; border-radius: var(--radius-lg); width: 100%; max-width: 350px; text-align: center; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
 .modal-box h3 { margin: 0 0 10px 0; color: var(--primary); font-size: 18px; font-weight: 900; }
-.modal-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; font-weight: 700; line-height: 1.6; }
+.modal-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; font-weight: 700; line-height: 1.6; }
 .modal-box button { width: 100%; padding: 16px; margin-bottom: 12px; border-radius: var(--radius-md); font-size: 15px; font-weight: 900; border: 2px solid var(--border); background: var(--input-bg); color: var(--text-main); }
 .modal-box button:active { transform: scale(0.97); }
 .modal-box button.btn-mosque { border-color: var(--early); background: var(--early-bg); color: var(--early); }
 .modal-box button.btn-groups { border-color: var(--normal); background: var(--normal-bg); color: var(--normal); }
 .btn-notif { border-color: #10b981 !important; background: #10b981 !important; color: #fff !important; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
-.btn-shift-select { border-color: #2563eb !important; background: #eff6ff !important; color: #1e3a8a !important; direction: ltr; }
-body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffffff !important; border-color: #3b82f6 !important; }
+
+.shift-schedule-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.shift-schedule-item { padding: 12px; border-radius: var(--radius-md); border: 2px solid var(--border); background: var(--input-bg); color: var(--text-main); font-size: 14px; font-weight: 900; direction: ltr; display: flex; justify-content: space-between; align-items: center; }
+.shift-schedule-item.current { border-color: var(--early); background: var(--early-bg); color: var(--early); }
 </style>
 </head>
 <body>
 
-<!-- شاشة اختيار النوبة (Shift) حسب جدول صالة 4 الرسمي -->
+<!-- نافذة عرض جدول الشفتات التلقائي -->
 <div id="shift-modal" class="modal-overlay">
   <div class="modal-box">
-    <h3>تسجيل الدخول للنوبة (Shift)</h3>
-    <p id="shift-msg">جدول عمليات صالة 4 المعتمد (مع ساعة التداخل للتسليم):</p>
-    <button class="btn-shift-select" onclick="setShift('Shift A')">Shift A (05:30 - 14:30)</button>
-    <button class="btn-shift-select" onclick="setShift('Shift B')">Shift B (13:30 - 22:30)</button>
-    <button class="btn-shift-select" onclick="setShift('Shift C')">Shift C (21:30 - 06:30)</button>
-    <button id="btn-carryover" style="display:none; border-color:#10b981; background:#ecfdf5; color:#059669;" onclick="carryOverAndSwitch()">ترحيل الباصات المتبقية وبدء الشفت الجديد ➔</button>
-    <button id="btn-keep-shift" style="display:none; background:transparent; border-color:transparent; color:var(--text-muted);" onclick="document.getElementById('shift-modal').style.display='none'">البقاء على الشفت الحالي</button>
+    <h3>جدول الشفتات التلقائي (صالة 4)</h3>
+    <p>يتم التحويل بين الشفتات تلقائياً وإلزامياً عند انتهاء كل شفت مع ترحيل الباصات المتبقية وتنظيف سجل المغادرة:</p>
+    <div class="shift-schedule-list">
+      <div id="sched-A" class="shift-schedule-item"><span>Shift A</span><span>06:30 - 14:30</span></div>
+      <div id="sched-B" class="shift-schedule-item"><span>Shift B</span><span>14:30 - 22:30</span></div>
+      <div id="sched-C" class="shift-schedule-item"><span>Shift C</span><span>22:30 - 06:30</span></div>
+    </div>
+    <button class="btn-notif" style="margin-bottom:0;" onclick="document.getElementById('shift-modal').style.display='none'">حسناً</button>
   </div>
 </div>
 
@@ -384,7 +387,7 @@ body.dark-theme .btn-shift-select { background: #1e3a8a !important; color: #ffff
       <h1>عمليات الساحات الخارجية والمواصلات</h1>
       <p>
         منطقة الفرز صالة 4
-        <span id="active-shift-badge" class="shift-badge-header" onclick="openShiftModalManual()" title="اضغط لتغيير الشفت">تحديد الشفت</span>
+        <span id="active-shift-badge" class="shift-badge-header" onclick="openShiftInfoModal()" title="جدول الشفتات التلقائي">Shift</span>
         <span id="last-update-badge" class="last-update-pill" title="وقت تسجيل آخر باص">آخر تحديث: --:--</span>
         <span id="overlap-badge" class="overlap-pill">ساعة تسليم</span>
       </p>
@@ -724,12 +727,18 @@ function requireInsideGeofence() {
 const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 function parts(d){return Object.fromEntries(fmt.formatToParts(d).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]))}
 
-function detectSmartShift() {
-  const p = parts(new Date());
+// حساب الشفت الإلزامي الحالي وبداية فترته الرسمية (A: 06:30-14:30, B: 14:30-22:30, C: 22:30-06:30)
+function getShiftWindowInfo(nowDate = new Date()) {
+  const p = parts(nowDate);
   const tm = p.hour * 60 + p.minute;
-  if (tm >= 390 && tm < 870) return 'Shift A';
-  if (tm >= 870 && tm < 1350) return 'Shift B';
-  return 'Shift C';
+  if (tm >= 390 && tm < 870) {
+    return { shift: 'Shift A', startUtcMs: Date.UTC(p.year, p.month - 1, p.day, 6 - 3, 30, 0, 0) };
+  }
+  if (tm >= 870 && tm < 1350) {
+    return { shift: 'Shift B', startUtcMs: Date.UTC(p.year, p.month - 1, p.day, 14 - 3, 30, 0, 0) };
+  }
+  const startDay = tm >= 1350 ? p.day : p.day - 1;
+  return { shift: 'Shift C', startUtcMs: Date.UTC(p.year, p.month - 1, startDay, 22 - 3, 30, 0, 0) };
 }
 
 function getNextShiftName(curr) {
@@ -738,8 +747,9 @@ function getNextShiftName(curr) {
   return 'Shift A';
 }
 
-let activeShift = localStorage.getItem('activeShift') || detectSmartShift();
-let lastPromptMinute = -1;
+let currentShiftWindow = getShiftWindowInfo();
+let activeShift = currentShiftWindow.shift;
+let lastNotifiedShiftStart = currentShiftWindow.startUtcMs;
 let lastPreEndAlertMin = -1;
 let lastOverlapAlertMin = -1;
 
@@ -797,6 +807,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     db.goOnline();
     refreshGPS(false);
+    enforceAutoShiftHandover(true);
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   }
 });
@@ -815,36 +826,56 @@ function generateAppIcon() {
 }
 generateAppIcon();
 
-window.setShift = function(s) {
-  startBackgroundKeepAlive();
-  activeShift = s;
-  localStorage.setItem('activeShift', s);
-  $('shift-modal').style.display = 'none';
-  $('btn-carryover').style.display = 'none';
-  $('active-shift-badge').textContent = s;
-  showToast('تم تفعيل ' + s + ' بنجاح ✓');
-  checkNotificationPermission();
-  render();
-};
-
-window.carryOverAndSwitch = function() {
-  if (!requireInsideGeofence()) return;
-  const nextShift = getNextShiftName(activeShift);
-  const activeInCurrent = buses.filter(b => (b.shift || 'Shift A') === activeShift && !b.done);
-  activeInCurrent.forEach(b => {
-    b.shift = nextShift;
-    db.ref('buses/' + b.id).set(b);
+window.openShiftInfoModal = function() {
+  ['A', 'B', 'C'].forEach(letter => {
+    const el = $('sched-' + letter);
+    if (el) el.classList.toggle('current', activeShift === 'Shift ' + letter);
   });
-  setShift(nextShift);
-  showToast(`تم ترحيل (${activeInCurrent.length}) باص إلى ${nextShift} ✓`);
-};
-
-window.openShiftModalManual = function() {
-  $('shift-msg').textContent = 'تغيير النوبة يدوياً حسب جدول صالة 4 المعتمد:';
-  $('btn-keep-shift').style.display = 'block';
-  $('btn-carryover').style.display = 'block';
   $('shift-modal').style.display = 'flex';
 };
+
+// التبديل الإلزامي للشفت + ترحيل الباصات النشطة تلقائياً + تنظيف سجل المغادرة القديم
+function enforceAutoShiftHandover(notifyOnRollover = false) {
+  const win = getShiftWindowInfo();
+  const shiftChanged = (win.shift !== activeShift) || (win.startUtcMs !== currentShiftWindow.startUtcMs);
+
+  currentShiftWindow = win;
+  activeShift = win.shift;
+  localStorage.setItem('activeShift', activeShift);
+  const badge = $('active-shift-badge');
+  if (badge) badge.textContent = activeShift;
+
+  let carriedCount = 0;
+  let cleanedDoneCount = 0;
+
+  for (const b of buses) {
+    if (!b.done) {
+      if ((b.shift || 'Shift A') !== activeShift) {
+        b.shift = activeShift;
+        carriedCount++;
+        db.ref('buses/' + b.id).update({ shift: activeShift });
+      }
+    } else {
+      const doneTs = Number(b.doneAt) || created(b);
+      if ((b.shift || 'Shift A') !== activeShift || doneTs < win.startUtcMs) {
+        cleanedDoneCount++;
+        db.ref('buses/' + b.id).remove();
+      }
+    }
+  }
+
+  if (shiftChanged && notifyOnRollover && lastNotifiedShiftStart !== win.startUtcMs) {
+    lastNotifiedShiftStart = win.startUtcMs;
+    const msg = carriedCount > 0
+      ? `تم الانتقال تلقائياً إلى ${activeShift} وترحيل (${carriedCount}) باص نشط مع تنظيف سجل المغادرة ✓`
+      : `تم الانتقال تلقائياً إلى ${activeShift} وتجهيز السجل النظيف ✓`;
+    sendNativeNotification(`بدء ${activeShift} تلقائياً 🔄`, msg);
+    showToast(`🔄 ${msg}`);
+    render();
+  } else if (shiftChanged || carriedCount > 0 || cleanedDoneCount > 0) {
+    render();
+  }
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   localStorage.setItem('activeShift', activeShift);
@@ -963,7 +994,7 @@ function broadcastInstantBusAlert(bus) {
 
 window.clearAllDeparted = function() {
   if (!requireInsideGeofence()) return;
-  const doneInShift = buses.filter(b => (b.shift || 'Shift A') === activeShift && b.done);
+  const doneInShift = buses.filter(b => (b.shift || 'Shift A') === activeShift && b.done && (Number(b.doneAt) || created(b)) >= currentShiftWindow.startUtcMs);
   if (!doneInShift.length) { showToast('سجل المغادرة فارغ بالفعل'); return; }
   if (!confirm(`هل تريد حذف جميع الباصات (${doneInShift.length}) من سجل المغادرة لـ ${activeShift}؟`)) return;
   if (!confirm('تأكيد نهائي: سيتم مسح سجل المغادرة بالكامل ولا يمكن التراجع. متابعة؟')) return;
@@ -1014,7 +1045,7 @@ function confirmDeparture(dest) {
   if (!requireInsideGeofence() || !pendingDoneBusId) return;
   const b = buses.find(x => String(x.id) === pendingDoneBusId);
   if(b) {
-    b.done = true; b.doneAt = Date.now(); b.destination = dest;
+    b.done = true; b.doneAt = Date.now(); b.destination = dest; b.shift = activeShift;
     db.ref('buses/' + b.id).set(b);
     showToast('تم تسجيل مغادرة ' + b.flight + ' (' + dest + ') ✓');
   }
@@ -1097,7 +1128,10 @@ function busCard(b,i){
 
 function render(){
   if(!activeShift) return;
-  const shiftBuses = buses.filter(b => (b.shift || 'Shift A') === activeShift);
+  const shiftBuses = buses.filter(b => {
+    if (!b.done) return true;
+    return (b.shift || 'Shift A') === activeShift && (Number(b.doneAt) || created(b)) >= currentShiftWindow.startUtcMs;
+  });
   const allActive = shiftBuses.filter(b=>!b.done);
   const done = shiftBuses.filter(b=>b.done).sort((a,b) => (Number(b.doneAt)||0) - (Number(a.doneAt)||0));
 
@@ -1122,7 +1156,7 @@ function render(){
     return dep(a[0]) - dep(b[0]);
   });
 
-  // عرض القائمة المختصرة بالترتيب الجديد (يمين -> يسار: الباصات | الرحلة | الوقت | الركاب)
+  // عرض القائمة المختصرة (يمين -> يسار: الباصات | الرحلة | الوقت | الركاب)
   $('compact-flights-list').innerHTML = allActiveGroups.length ? allActiveGroups.map(g => {
     const b = g[0];
     const basePax = g.reduce((sum, x) => sum + Number(x.pax || 0), 0);
@@ -1249,6 +1283,9 @@ function render(){
 }
 
 function tick(){
+  // فحص وتبديل الشفت إجبارياً فور حلول 06:30 أو 14:30 أو 22:30
+  enforceAutoShiftHandover(true);
+
   const p = parts(new Date());
   const tm = p.hour * 60 + p.minute;
 
@@ -1264,17 +1301,8 @@ function tick(){
 
   if ((tm === 375 || tm === 855 || tm === 1335) && lastPreEndAlertMin !== tm && activeShift) {
     lastPreEndAlertMin = tm;
-    sendNativeNotification(`تنبيه نهاية ${activeShift} ⏳`, 'متبقي 15 دقيقة على انتهاء النوبة، يرجى تجهيز التسليم.');
+    sendNativeNotification(`تنبيه نهاية ${activeShift} ⏳`, `متبقي 15 دقيقة على التحويل التلقائي إلى ${getNextShiftName(activeShift)}.`);
     showToast(`⏳ متبقي 15 دقيقة على نهاية ${activeShift}`);
-  }
-
-  if ((tm === 390 || tm === 870 || tm === 1350) && lastPromptMinute !== tm && activeShift) {
-      lastPromptMinute = tm;
-      playInstantAlertSound();
-      $('shift-msg').textContent = `انتهى وقت ${activeShift} رسمياً. يمكنك ترحيل الباصات المتبقية وبدء الشفت الجديد أو البقاء على الحالي:`;
-      $('btn-carryover').style.display = 'block';
-      $('btn-keep-shift').style.display = 'block';
-      $('shift-modal').style.display = 'flex';
   }
 
   const lookup=new Map(buses.map(b=>[String(b.id),b]));
@@ -1309,7 +1337,7 @@ function tick(){
     }
   });
 
-  const shiftBuses = buses.filter(b => (b.shift || 'Shift A') === activeShift && !b.done);
+  const shiftBuses = buses.filter(b => !b.done);
   const upcoming=shiftBuses.flatMap(b=>[{flight:b.flight,dep:dep(b)},...(b.extra||[]).map(x=>({flight:x.flight,dep:Number(x.departure)||departure(x.time,created(b))}))]).filter(x=>x.dep>Date.now()).sort((a,b)=>a.dep-b.dep);
   $('nextflight').textContent=upcoming.length?`القادمة: ${upcoming[0].flight}`:'—';
   
@@ -1317,7 +1345,7 @@ function tick(){
   $('clock-time').textContent = new Intl.DateTimeFormat('ar-SA-u-nu-latn', options).format(new Date());
 
   if (activeShift) {
-    const allShiftBuses = buses.filter(b => (b.shift || 'Shift A') === activeShift);
+    const allShiftBuses = buses.filter(b => !b.done || ((b.shift || 'Shift A') === activeShift && (Number(b.doneAt) || created(b)) >= currentShiftWindow.startUtcMs));
     const srp = $('status-report-preview');
     if (srp) srp.textContent = generateStatusReportText(allShiftBuses);
     const sfp = $('site-flights-preview');
@@ -1347,11 +1375,12 @@ function generateStatusReportText(shiftBuses){
   if (groups.length > 0) {
     for (const g of groups) {
       const f = g[0];
+      const busCountLabel = g.length === 1 ? '1 Bus' : `${g.length} Buses`;
       const basePax = g.reduce((sum, b) => sum + Number(b.pax || 0), 0);
       const paxBreakdown = g.length > 1 ? ` (${g.map(b => b.pax).join('+')})` : '';
       const allEx = g.flatMap(b => Array.isArray(b.extra) ? b.extra : []);
       const sharedStr = allEx.length ? ` + Shared: ${allEx.map(x => `${x.flight} (${x.pax} Pax)`).join(', ')}` : '';
-      lines.push(`Flight: ${f.flight} | Dep: ${f.time} | Pax: ${basePax}${paxBreakdown}${sharedStr}`);
+      lines.push(`${busCountLabel} | Flight: ${f.flight} | STD: ${f.time} | Pax: ${basePax}${paxBreakdown}${sharedStr}`);
     }
   }
   lines.push(
@@ -1374,11 +1403,11 @@ function generateSiteFlightsText(shiftBuses){
   else {
     for (const g of groups) {
       const f = g[0], hasShared = g.some(b => b.extra && b.extra.length > 0);
-      lines.push('Flight: ' + f.flight, 'Dep Time: ' + f.time);
+      const busCountLabel = g.length === 1 ? '1 Bus' : `${g.length} Buses`;
+      lines.push(`${busCountLabel} | Flight: ${f.flight}`, 'STD: ' + f.time);
       if (g.length === 1 && !hasShared) lines.push('Pax: ' + f.pax);
-      else if (!hasShared) lines.push('Buses: ' + g.length, 'Pax: ' + g.reduce((sum,b)=>sum+b.pax,0) + ` (${g.map(b=>b.pax).join(' + ')})`);
+      else if (!hasShared) lines.push('Pax: ' + g.reduce((sum,b)=>sum+b.pax,0) + ` (${g.map(b=>b.pax).join(' + ')})`);
       else {
-        lines.push('Buses: ' + g.length);
         g.forEach((b, i) => {
           const ex = Array.isArray(b.extra) ? b.extra : [];
           if (!ex.length) lines.push('- Bus ' + (i+1) + ': ' + b.pax + ' Pax');
@@ -1392,19 +1421,19 @@ function generateSiteFlightsText(shiftBuses){
 }
 
 window.copyStatusReport = async function() {
-  const sb = buses.filter(b => (b.shift || 'Shift A') === activeShift);
+  const sb = buses.filter(b => !b.done || ((b.shift || 'Shift A') === activeShift && (Number(b.doneAt) || created(b)) >= currentShiftWindow.startUtcMs));
   try { await navigator.clipboard.writeText(generateStatusReportText(sb)); showToast('تم نسخ التقرير الأساسي ✓'); } catch(e) { prompt('Copy:', generateStatusReportText(sb)); }
 };
 window.shareStatusWhatsApp = function() {
-  const sb = buses.filter(b => (b.shift || 'Shift A') === activeShift);
+  const sb = buses.filter(b => !b.done || ((b.shift || 'Shift A') === activeShift && (Number(b.doneAt) || created(b)) >= currentShiftWindow.startUtcMs));
   window.open('https://wa.me/?text=' + encodeURIComponent(generateStatusReportText(sb)), '_blank');
 };
 window.copySiteFlightsReport = async function() {
-  const sb = buses.filter(b => (b.shift || 'Shift A') === activeShift);
+  const sb = buses.filter(b => !b.done || ((b.shift || 'Shift A') === activeShift && (Number(b.doneAt) || created(b)) >= currentShiftWindow.startUtcMs));
   try { await navigator.clipboard.writeText(generateSiteFlightsText(sb)); showToast('تم نسخ تقرير رحلات الموقع ✓'); } catch(e) { prompt('Copy:', generateSiteFlightsText(sb)); }
 };
 window.shareSiteFlightsWhatsApp = function() {
-  const sb = buses.filter(b => (b.shift || 'Shift A') === activeShift);
+  const sb = buses.filter(b => !b.done || ((b.shift || 'Shift A') === activeShift && (Number(b.doneAt) || created(b)) >= currentShiftWindow.startUtcMs));
   window.open('https://wa.me/?text=' + encodeURIComponent(generateSiteFlightsText(sb)), '_blank');
 };
 
@@ -1433,7 +1462,7 @@ function renderStatusThumbs() {
 window.mergePhotosAndShareStatus = async function() {
   if (!selectedStatusImages.length) return;
   showToast('جاري دمج الصور وتجهيز التقرير...');
-  const reportText = generateStatusReportText(buses.filter(b => (b.shift || 'Shift A') === activeShift));
+  const reportText = generateStatusReportText(buses.filter(b => !b.done));
   try { await navigator.clipboard.writeText(reportText); } catch (e) {}
   const count = selectedStatusImages.length, cols = count === 1 ? 1 : 2, rows = Math.ceil(count / cols);
   const cellW = 800, cellH = 600, pad = 16;
@@ -1470,7 +1499,7 @@ db.ref('last_bus_alert').on('value', (snap) => {
   if (notifiedBusIds.has(String(alert.id))) return;
   notifiedBusIds.add(String(alert.id));
   if ((alert.shift || 'Shift A') === activeShift && alert.addedBy !== mySessionId) {
-    sendNativeNotification(`New Bus (${activeShift}): ${alert.flight}`, `Pax: ${alert.pax} | Dep: ${alert.time}`);
+    sendNativeNotification(`New Bus (${activeShift}): ${alert.flight}`, `Pax: ${alert.pax} | STD: ${alert.time}`);
     showToast(`🔔 باص جديد: رحلة ${alert.flight} (${alert.pax} راكب)`);
   }
 });
@@ -1484,12 +1513,13 @@ db.ref('buses').on('value', (snapshot) => {
     else if (!notifiedBusIds.has(String(b.id))) {
       notifiedBusIds.add(String(b.id));
       if ((b.shift || 'Shift A') === activeShift && b.addedBy !== mySessionId) {
-        sendNativeNotification(`New Bus (${activeShift}): ${b.flight}`, `Pax: ${b.pax} | Dep: ${b.time}`);
+        sendNativeNotification(`New Bus (${activeShift}): ${b.flight}`, `Pax: ${b.pax} | STD: ${b.time}`);
         showToast(`🔔 باص جديد: رحلة ${b.flight} (${b.pax} راكب)`);
       }
     }
   });
   buses = incoming.sort((a, b) => a.createdAt - b.createdAt);
+  enforceAutoShiftHandover(false);
   render();
   initialLoad = false;
 });
@@ -1507,7 +1537,6 @@ $('entry').addEventListener('submit',e=>{
 
   const isDuplicate = buses.some(b =>
     !b.done &&
-    (b.shift || 'Shift A') === activeShift &&
     b.flight === flight &&
     Number(b.pax) === pax &&
     (Date.now() - created(b)) < 300000
@@ -1525,7 +1554,7 @@ $('entry').addEventListener('submit',e=>{
 
 $('flight').addEventListener('input',()=>{
   const f=$('flight').value.trim().toUpperCase().replace(/\s+/g,'');
-  const b=buses.find(b=>!b.done && b.flight===f && (b.shift||'Shift A')===activeShift);
+  const b=buses.find(b=>!b.done && b.flight===f);
   if(b&&!$('time').value)$('time').value=b.time;
 });
 
@@ -1570,7 +1599,7 @@ function action(e){
   }
   else if(a==='removeextra'){ if(!confirm('حذف الرحلة المشتركة؟'))return; b.extra.splice(Number(btn.dataset.index),1); showToast('تم حذف المشترك ✓'); }
   else if(a==='done'){ pendingDoneBusId = b.id; $('dest-modal').style.display = 'flex'; return; }
-  else if(a==='restore'){ b.done=false; delete b.doneAt; delete b.destination; showToast('تم إرجاع ' + b.flight + ' للفرز ✓'); }
+  else if(a==='restore'){ b.done=false; b.shift=activeShift; delete b.doneAt; delete b.destination; showToast('تم إرجاع ' + b.flight + ' للفرز ✓'); }
   else if(a==='edit-entry'){
     const tRaw = prompt('أدخل وقت الدخول بنظام 24 ساعة (مثال 14:30 أو 1430):');
     if(tRaw === null) return;
