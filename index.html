@@ -544,6 +544,10 @@ const pageLoadTime = Date.now();
 
 const $=id=>document.getElementById(id);
 
+// الحد الزمني للحذف التلقائي: أقل من ساعة واحدة (أول ما يصل العداد إلى 59 دقيقة)
+const AUTO_DELETE_BEFORE_STD_MS = 60 * 60 * 1000;
+const removingBusIds = new Set();
+
 // ----------------- تبديل الوضع المختصر للرحلات -----------------
 window.toggleCompactMode = function() {
   const isCompact = document.body.classList.toggle('compact-mode');
@@ -808,6 +812,7 @@ document.addEventListener('visibilitychange', () => {
     db.goOnline();
     refreshGPS(false);
     enforceAutoShiftHandover(true);
+    cleanupExpiredActiveBuses(true);
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   }
 });
@@ -873,6 +878,33 @@ function enforceAutoShiftHandover(notifyOnRollover = false) {
     showToast(`🔄 ${msg}`);
     render();
   } else if (shiftChanged || carriedCount > 0 || cleanedDoneCount > 0) {
+    render();
+  }
+}
+
+// الحذف التلقائي للباصات النشطة أول ما يصبح المتبقي 59 دقيقة (أقل من ساعة) على الإقلاع
+function cleanupExpiredActiveBuses(notifyUser = false) {
+  const now = Date.now();
+  const removedFlights = [];
+
+  for (const b of buses) {
+    if (b.done) continue;
+    const idStr = String(b.id);
+    if (removingBusIds.has(idStr)) continue;
+    const remMs = dep(b) - now;
+    if (remMs < AUTO_DELETE_BEFORE_STD_MS) {
+      removingBusIds.add(idStr);
+      removedFlights.push(b.flight);
+      db.ref('buses/' + b.id).remove();
+    }
+  }
+
+  if (removedFlights.length > 0) {
+    buses = buses.filter(b => !removingBusIds.has(String(b.id)));
+    if (notifyUser) {
+      const uniqueFlights = [...new Set(removedFlights)].join('، ');
+      showToast(`🗑️ تم حذف باص (${uniqueFlights}) تلقائياً لبقاء أقل من ساعة على الإقلاع`);
+    }
     render();
   }
 }
@@ -1022,6 +1054,13 @@ window.saveFlightEdit = function() {
   const newTime = normalize24hTime($('edit-time-input').value);
   if (!/^[A-Z0-9-\u0600-\u06FF]{2,14}$/.test(newFlight) || !newTime) {
     showToast('أدخل رقم الرحلة ووقت الإقلاع بنظام 24 ساعة (مثال 14:30)', true); return;
+  }
+  if (!editingFlightContext.doneState) {
+    const checkDep = departure(newTime, Date.now());
+    if (checkDep - Date.now() < AUTO_DELETE_BEFORE_STD_MS) {
+      showToast('⚠️ هذا الوقت متبقٍ عليه أقل من ساعة — سيتم حذف الباص تلقائياً عند 59 دقيقة', true);
+      return;
+    }
   }
   if (editingFlightContext.isSingleBus) {
     const newPax = Number($('edit-pax-input').value);
@@ -1286,6 +1325,9 @@ function tick(){
   // فحص وتبديل الشفت إجبارياً فور حلول 06:30 أو 14:30 أو 22:30
   enforceAutoShiftHandover(true);
 
+  // حذف أي باص نشط تبقى على إقلاعه 59 دقيقة أو أقل (أقل من ساعة)
+  cleanupExpiredActiveBuses(true);
+
   const p = parts(new Date());
   const tm = p.hour * 60 + p.minute;
 
@@ -1520,6 +1562,7 @@ db.ref('buses').on('value', (snapshot) => {
   });
   buses = incoming.sort((a, b) => a.createdAt - b.createdAt);
   enforceAutoShiftHandover(false);
+  cleanupExpiredActiveBuses(false);
   render();
   initialLoad = false;
 });
@@ -1535,17 +1578,24 @@ $('entry').addEventListener('submit',e=>{
     return;
   }
 
+  const nowMs = Date.now();
+  const depMs = departure(time, nowMs);
+  if (depMs - nowMs < AUTO_DELETE_BEFORE_STD_MS) {
+    showToast('⚠️ متبقي أقل من ساعة على الإقلاع — النظام يحذف الباصات تلقائياً عند 59 دقيقة', true);
+    return;
+  }
+
   const isDuplicate = buses.some(b =>
     !b.done &&
     b.flight === flight &&
     Number(b.pax) === pax &&
-    (Date.now() - created(b)) < 300000
+    (nowMs - created(b)) < 300000
   );
   if (isDuplicate) {
     if (!confirm(`⚠️ تنبيه تكرار محتمل!\nتم تسجيل باص للرحلة ${flight} بنفس عدد الركاب (${pax}) قبل قليل.\nهل أنت متأكد من إضافته مرة أخرى؟`)) return;
   }
 
-  const newBus = {id:newId(), flight, time, pax, departure:departure(time,Date.now()), createdAt:Date.now(), done:false, extra:[], addedBy: mySessionId, shift: activeShift};
+  const newBus = {id:newId(), flight, time, pax, departure:depMs, createdAt:nowMs, done:false, extra:[], addedBy: mySessionId, shift: activeShift};
   notifiedBusIds.add(String(newBus.id));
   broadcastInstantBusAlert(newBus);
   db.ref('buses/' + newBus.id).set(newBus).then(() => showToast('تم تسجيل باص ' + flight + ' (' + pax + ' راكب) ✓')).catch(() => showToast('خطأ في الاتصال', true));
