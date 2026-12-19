@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#07152e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الفرز T4">
@@ -16,73 +16,230 @@
 
 <style>
 :root {
-  --bg-color: #f4f7f9; --surface: #ffffff; --primary: #0f172a; --primary-light: #334155;
+  --bg-color: #eef3f9; --surface: #ffffff; --primary: #0f172a; --primary-light: #334155;
   --accent: #2563eb; --accent-hover: #1d4ed8; --text-main: #1e293b; --text-muted: #64748b;
   --border: #cbd5e1; --input-bg: #f8fafc; --late: #ef4444; --late-bg: #fef2f2;
   --early: #10b981; --early-bg: #ecfdf5; --normal: #3b82f6; --normal-bg: #eff6ff;
   --shared: #d97706; --shared-bg: #fffbeb; --shared-border: rgba(245, 158, 11, 0.45);
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04); --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05); --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
   --radius-lg: 20px; --radius-md: 12px;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --nav-border: rgba(203, 213, 225, 0.8);
 }
 body.dark-theme {
-  --bg-color: #0b1120; --surface: #0f172a; --primary: #f8fafc; --primary-light: #cbd5e1;
-  --text-main: #f1f5f9; --text-muted: #94a3b8; --border: #475569; --input-bg: #1e293b;
+  --bg-color: #080f1e; --surface: #0f172a; --primary: #f8fafc; --primary-light: #cbd5e1;
+  --text-main: #f1f5f9; --text-muted: #94a3b8; --border: #334155; --input-bg: #1e293b;
   --late: #f87171; --late-bg: #451a1a; --early: #34d399; --early-bg: #064e3b;
   --normal: #60a5fa; --normal-bg: #1e3a8a; --shared: #fbbf24; --shared-bg: #452809;
   --shared-border: rgba(251, 191, 36, 0.4);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --nav-bg: rgba(15, 23, 42, 0.92);
+  --nav-border: rgba(148, 163, 184, 0.22);
 }
-* { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-body { margin: 0; background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased; padding-bottom: 50px; transition: background 0.3s ease; }
+* { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased; padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 108px); transition: background 0.3s ease; }
 button, input { outline: none; font: inherit; margin: 0; }
 button { cursor: pointer; border: none; transition: 0.2s ease; }
 svg { width: 18px; height: 18px; fill: currentColor; vertical-align: middle; margin-left: 4px; }
 
-header {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-  padding: calc(env(safe-area-inset-top, 20px) + 38px) 20px 18px;
+/* ----------------- الهيدر الجديد بتدرج الصورة المتناسق ----------------- */
+header.hero-header {
+  position: relative;
+  overflow: hidden;
+  background-color: #06132b;
+  background-image:
+    linear-gradient(180deg, rgba(6, 19, 43, 0.35) 0%, rgba(6, 19, 43, 0.55) 60%, rgba(6, 19, 43, 0.92) 100%),
+    linear-gradient(270deg, #06132b 0%, rgba(7, 23, 54, 0.93) 34%, rgba(11, 34, 78, 0.65) 64%, rgba(8, 25, 58, 0.32) 100%),
+    url('https://i.ibb.co/9mq6jQCT/DB5-EA399-E32-D-4687-BA05-B8-AD9693466-F.png');
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
+  padding: calc(env(safe-area-inset-top, 18px) + 26px) 16px 16px;
   color: #fff;
-  border-radius: 0 0 24px 24px;
-  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
-  margin-bottom: 15px;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 10px 30px rgba(6, 19, 43, 0.35);
+  margin-bottom: 14px;
 }
-.header-content { max-width: 800px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.right-titles h1 { font-size: 17px; font-weight: 900; margin: 0 0 6px 0; color: #f8fafc; line-height: 1.4; }
-.right-titles p { font-size: 13px; font-weight: 700; color: #34d399; margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.shift-badge-header { background: #2563eb; color: #fff; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 900; direction: ltr; display: inline-block; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2); }
-.last-update-pill { background: rgba(255,255,255,0.14); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22); padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
-.overlap-pill { background: #f59e0b; color: #0f172a; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; display: none; }
+.hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
 
-.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.theme-toggle { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 6px; border-radius: 50%; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; backdrop-filter: blur(5px); flex-shrink: 0; }
-.theme-toggle:active { transform: scale(0.92); }
-.theme-toggle.active-compact { background: #10b981; border-color: #34d399; box-shadow: 0 0 12px rgba(16, 185, 129, 0.55); }
+.hero-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.hero-title-wrap { display: flex; align-items: stretch; gap: 10px; }
+.hero-accent-bar { width: 4px; border-radius: 4px; background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%); box-shadow: 0 0 12px rgba(56, 189, 248, 0.6); flex-shrink: 0; }
+.hero-title-wrap h1 { font-size: 19px; font-weight: 900; margin: 0; color: #ffffff; line-height: 1.35; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
 
-#clock { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.85); text-align: left; max-width: 800px; margin: 12px auto 0; direction: ltr; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.status-chips { display: flex; align-items: center; gap: 8px; direction: rtl; }
-.gps-pill { font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: 0.2s; }
+.hero-mid-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hero-badges-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.loc-glass-pill {
+  background: rgba(15, 23, 42, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: #f8fafc;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.loc-glass-pill svg { width: 14px; height: 14px; margin: 0; color: #ffffff; }
+.shift-badge-header {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #fff;
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 900;
+  direction: ltr;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+}
+.overlap-pill { background: #f59e0b; color: #0f172a; padding: 3px 9px; border-radius: 14px; font-size: 11px; font-weight: 900; display: none; }
+
+.header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.glass-circle-btn {
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.glass-circle-btn:active { transform: scale(0.92); }
+.glass-circle-btn svg { margin: 0; width: 19px; height: 19px; }
+
+/* شريط الحالة والوقت السفلي داخل الهيدر */
+.hero-info-bar {
+  background: rgba(10, 22, 45, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.info-bar-right { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; color: #e2e8f0; }
+.info-bar-right svg { width: 15px; height: 15px; margin: 0; color: #38bdf8; flex-shrink: 0; }
+.info-bar-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.2); }
+.info-bar-left { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; color: #f1f5f9; }
+.info-bar-time { display: inline-flex; align-items: center; gap: 4px; direction: ltr; font-weight: 900; color: #ffffff; }
+.info-bar-time svg { width: 14px; height: 14px; margin: 0; color: #38bdf8; }
+
+.hero-sub-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.gps-pill { font-size: 11px; font-weight: 900; padding: 2px 9px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: 0.2s; }
 .gps-pill.ok { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.4); }
-.gps-pill.out { background: transparent; color: #fca5a5; border: none; padding: 2px 2px; font-weight: 800; }
-.gps-pill.wait { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.45); }
+.gps-pill.out { background: transparent; color: #fca5a5; border: none; padding: 2px 0; font-weight: 800; }
+.gps-pill.wait { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.4); }
 
-.live-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: inline-block; margin-left: 4px; box-shadow: 0 0 8px #10b981; animation: pulse-live 1.5s infinite; }
+.live-dot { width: 7px; height: 7px; background: #10b981; border-radius: 50%; display: inline-block; margin-left: 5px; box-shadow: 0 0 8px #10b981; animation: pulse-live 1.5s infinite; }
 @keyframes pulse-live { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
 
-main { max-width: 800px; margin: 0 auto; padding: 0 16px; }
+main { max-width: 800px; margin: 0 auto; padding: 0 14px; }
 
-.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
-.kpi-card { background: var(--surface); padding: 12px 6px; text-align: center; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: 0.3s; }
-.kpi-card b { display: block; font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 2px; }
+/* ----------------- مربعات الإحصائيات بأيقونات أحادية متناسقة ----------------- */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 14px; }
+.kpi-card {
+  background: var(--surface);
+  padding: 11px 6px 10px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: 0.3s;
+}
+.kpi-icon { width: 18px; height: 18px; color: var(--text-muted); opacity: 0.85; margin: 0 0 1px 0; }
+.kpi-card b { display: block; font-size: 21px; font-weight: 900; color: var(--accent); line-height: 1.1; }
+.kpi-card.kpi-late b { color: var(--late); }
 .kpi-card span { font-size: 11px; color: var(--text-muted); font-weight: 800; }
 
-/* أنماط الوضع المختصر للرحلات */
-#compact-view-panel { display: none; padding: 14px 12px; }
-body.compact-mode #compact-view-panel { display: block; }
-body.compact-mode #add-section,
-body.compact-mode #full-active-panel,
-body.compact-mode #done-panel,
-body.compact-mode #reports-panel { display: none !important; }
+/* ----------------- نظام التبويبات ----------------- */
+.tab-view { display: none; }
+.tab-view.active-tab { display: block; animation: fadeTab 0.18s ease-out; }
+@keyframes fadeTab { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+/* ----------------- شريط التنقل السفلي العائم ----------------- */
+.bottom-nav-wrap {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 8px) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 26px);
+  max-width: 500px;
+  z-index: 9000;
+}
+.bottom-nav {
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 36px;
+  height: 66px;
+  padding: 0 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 72px 1fr 1fr;
+  align-items: center;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+}
+body.dark-theme .bottom-nav { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6); }
+
+.nav-item {
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px;
+  border-radius: 18px;
+  font-size: 11px;
+  font-weight: 900;
+}
+.nav-item svg { width: 22px; height: 22px; margin: 0; transition: transform 0.2s ease; }
+.nav-item.active { color: var(--accent); }
+.nav-item.active svg { transform: translateY(-1px); }
+.nav-item:active { transform: scale(0.93); }
+
+.nav-fab-slot { display: flex; align-items: center; justify-content: center; height: 100%; }
+.nav-fab-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-10px);
+  border: 3px solid var(--bg-color);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.48);
+}
+.nav-fab-btn:active { transform: translateY(-10px) scale(0.92); }
+.nav-fab-btn svg { width: 30px; height: 30px; margin: 0; }
+
+/* ----------------- أنماط الوضع المختصر للرحلات ----------------- */
 .compact-list { display: flex; flex-direction: column; gap: 10px; }
 .compact-row {
   background: var(--input-bg);
@@ -95,219 +252,41 @@ body.compact-mode #reports-panel { display: none !important; }
   gap: 8px;
   box-shadow: var(--shadow-sm);
 }
-.compact-row.late {
-  border-color: rgba(239, 68, 68, 0.45);
-  border-right: 5px solid var(--late);
-  background: var(--late-bg);
-}
-.compact-row.early {
-  border-right: 5px solid var(--early);
-}
-
-.compact-row-main {
-  display: grid;
-  grid-template-columns: auto minmax(64px, 1fr) auto auto;
-  align-items: center;
-  gap: 6px;
-}
-
-.compact-bus-pill {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--primary);
-  background: rgba(15, 23, 42, 0.06);
-  border: 1px solid var(--border);
-  padding: 6px 8px;
-  border-radius: 10px;
-  white-space: nowrap;
-  text-align: center;
-}
-body.dark-theme .compact-bus-pill {
-  background: rgba(15, 23, 42, 0.55);
-  border-color: rgba(148, 163, 184, 0.25);
-}
-
-.compact-flight-code {
-  font-size: 15px;
-  font-weight: 900;
-  color: var(--primary);
-  background: rgba(15, 23, 42, 0.04);
-  border: 1px solid var(--border);
-  padding: 5px 8px;
-  border-radius: 10px;
-  direction: ltr;
-  text-align: center;
-  letter-spacing: 0.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-body.dark-theme .compact-flight-code {
-  background: rgba(15, 23, 42, 0.35);
-  border-color: rgba(148, 163, 184, 0.2);
-}
-
-.compact-dep-time {
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--primary);
-  background: rgba(15, 23, 42, 0.06);
-  border: 1px solid var(--border);
-  padding: 6px 8px;
-  border-radius: 10px;
-  direction: ltr;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-body.dark-theme .compact-dep-time {
-  background: rgba(15, 23, 42, 0.55);
-  border-color: rgba(148, 163, 184, 0.25);
-}
+.compact-row.late { border-color: rgba(239, 68, 68, 0.45); border-right: 5px solid var(--late); background: var(--late-bg); }
+.compact-row.early { border-right: 5px solid var(--early); }
+.compact-row-main { display: grid; grid-template-columns: auto minmax(64px, 1fr) auto auto; align-items: center; gap: 6px; }
+.compact-bus-pill { font-size: 12px; font-weight: 900; color: var(--primary); background: rgba(15, 23, 42, 0.06); border: 1px solid var(--border); padding: 6px 8px; border-radius: 10px; white-space: nowrap; text-align: center; }
+body.dark-theme .compact-bus-pill { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.25); }
+.compact-flight-code { font-size: 15px; font-weight: 900; color: var(--primary); background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border); padding: 5px 8px; border-radius: 10px; direction: ltr; text-align: center; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.dark-theme .compact-flight-code { background: rgba(15, 23, 42, 0.35); border-color: rgba(148, 163, 184, 0.2); }
+.compact-dep-time { font-size: 13px; font-weight: 900; color: var(--primary); background: rgba(15, 23, 42, 0.06); border: 1px solid var(--border); padding: 6px 8px; border-radius: 10px; direction: ltr; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+body.dark-theme .compact-dep-time { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.25); }
 .compact-dep-time svg { width: 13px; height: 13px; margin: 0; opacity: 0.85; flex-shrink: 0; }
-
-.compact-pax-pill {
-  font-size: 12px;
-  font-weight: 900;
-  color: #ffffff;
-  background: var(--accent);
-  padding: 6px 9px;
-  border-radius: 10px;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
-}
+.compact-pax-pill { font-size: 12px; font-weight: 900; color: #ffffff; background: var(--accent); padding: 6px 9px; border-radius: 10px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28); }
 .compact-pax-pill svg { width: 14px; height: 14px; margin: 0; flex-shrink: 0; }
 
-/* صفوف الرحلات المشتركة المنسقة بنفس الترتيب باللون الأصفر */
-.shared-rows-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
-}
-.shared-flight-row {
-  display: grid;
-  grid-template-columns: auto minmax(60px, 1fr) auto auto;
-  align-items: center;
-  gap: 6px;
-  background: var(--shared-bg);
-  border: 1px dashed var(--shared-border);
-  border-right: 4px solid var(--shared);
-  border-radius: 10px;
-  padding: 6px 8px;
-}
-.shared-tag-pill {
-  font-size: 11px;
-  font-weight: 900;
-  color: var(--shared);
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px solid var(--shared-border);
-  padding: 4px 7px;
-  border-radius: 8px;
-  white-space: nowrap;
-  text-align: center;
-}
-.shared-flight-code {
-  font-size: 14px;
-  font-weight: 900;
-  color: var(--primary);
-  direction: ltr;
-  text-align: center;
-  letter-spacing: 0.4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.shared-time-pill {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--primary);
-  background: rgba(15, 23, 42, 0.06);
-  border: 1px solid var(--shared-border);
-  padding: 4px 7px;
-  border-radius: 8px;
-  direction: ltr;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-}
-body.dark-theme .shared-time-pill {
-  background: rgba(15, 23, 42, 0.45);
-}
+/* صفوف الرحلات المشتركة باللون الأصفر */
+.shared-rows-wrap { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.shared-flight-row { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto auto; align-items: center; gap: 6px; background: var(--shared-bg); border: 1px dashed var(--shared-border); border-right: 4px solid var(--shared); border-radius: 10px; padding: 6px 8px; }
+.shared-tag-pill { font-size: 11px; font-weight: 900; color: var(--shared); background: rgba(245, 158, 11, 0.14); border: 1px solid var(--shared-border); padding: 4px 7px; border-radius: 8px; white-space: nowrap; text-align: center; }
+.shared-flight-code { font-size: 14px; font-weight: 900; color: var(--primary); direction: ltr; text-align: center; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shared-time-pill { font-size: 12px; font-weight: 900; color: var(--primary); background: rgba(15, 23, 42, 0.06); border: 1px solid var(--shared-border); padding: 4px 7px; border-radius: 8px; direction: ltr; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+body.dark-theme .shared-time-pill { background: rgba(15, 23, 42, 0.45); }
 .shared-time-pill svg { width: 12px; height: 12px; margin: 0; opacity: 0.85; flex-shrink: 0; }
-.shared-pax-pill {
-  font-size: 11px;
-  font-weight: 900;
-  color: #0f172a;
-  background: #f59e0b;
-  padding: 4px 8px;
-  border-radius: 8px;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
+.shared-pax-pill { font-size: 11px; font-weight: 900; color: #0f172a; background: #f59e0b; padding: 4px 8px; border-radius: 8px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
 .shared-pax-pill svg { width: 13px; height: 13px; margin: 0; flex-shrink: 0; }
 
-.compact-sub-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px;
-  min-height: 18px;
-}
-.compact-details-box {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--text-main);
-}
-.compact-breakdown {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--text-muted);
-}
+.compact-sub-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 18px; }
+.compact-details-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: var(--text-main); }
+.compact-breakdown { font-size: 12px; font-weight: 800; color: var(--text-muted); }
 body.dark-theme .compact-breakdown { color: #cbd5e1; }
+.compact-mini-timer { font-size: 10px; font-weight: 800; color: var(--text-muted); background: rgba(15, 23, 42, 0.05); border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; margin-right: auto; opacity: 0.85; }
+body.dark-theme .compact-mini-timer { background: rgba(15, 23, 42, 0.45); border-color: rgba(148, 163, 184, 0.25); }
+.compact-mini-timer.urgent { color: var(--late); border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.1); opacity: 1; }
 
-.compact-mini-timer {
-  font-size: 10px;
-  font-weight: 800;
-  color: var(--text-muted);
-  background: rgba(15, 23, 42, 0.05);
-  border: 1px solid var(--border);
-  padding: 2px 6px;
-  border-radius: 6px;
-  white-space: nowrap;
-  flex-shrink: 0;
-  margin-right: auto;
-  opacity: 0.85;
-}
-body.dark-theme .compact-mini-timer {
-  background: rgba(15, 23, 42, 0.45);
-  border-color: rgba(148, 163, 184, 0.25);
-}
-.compact-mini-timer.urgent {
-  color: var(--late);
-  border-color: rgba(239, 68, 68, 0.5);
-  background: rgba(239, 68, 68, 0.1);
-  opacity: 1;
-}
-.compact-back-btn { font-size: 12px; font-weight: 900; color: var(--accent); background: var(--normal-bg); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--accent); }
-
-.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 15px; box-shadow: var(--shadow-md); transition: 0.3s; }
-.panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 15px; }
+/* ----------------- الألواح والنماذج ----------------- */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow-md); transition: 0.3s; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
 .panel-header h2 { font-size: 16px; font-weight: 900; margin: 0; color: var(--primary); }
 .panel-badge { font-size: 12px; font-weight: 900; color: var(--accent); background: var(--normal-bg); padding: 4px 10px; border-radius: 8px; direction: ltr; }
 details.panel summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
@@ -318,7 +297,7 @@ details.panel[open] summary::after { content: "▲"; }
 
 .form-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 15px; width: 100%; }
 .form-field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-.form-field label { font-size: 13px; font-weight: 900; color: var(--text-muted); cursor: pointer; }
+.form-field label { font-size: 13px; font-weight: 900; color: var(--text-muted); cursor: pointer; text-align: right; }
 .form-input { width: 100%; max-width: 100%; height: 52px; border: 2px solid var(--border); border-radius: var(--radius-md); padding: 0 16px; font-size: 18px; font-weight: 900; text-align: center; color: var(--text-main); background: var(--input-bg); box-sizing: border-box; -webkit-appearance: none; appearance: none; direction: ltr; transition: 0.3s; margin: 0; }
 .flight-upper-input { text-transform: uppercase; letter-spacing: 0.8px; }
 .form-input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
@@ -327,13 +306,13 @@ details.panel[open] summary::after { content: "▲"; }
 .btn-primary { width: 100%; background: var(--accent); color: #fff; height: 52px; border-radius: var(--radius-md); font-size: 16px; font-weight: 900; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); border: none; }
 .btn-primary:active { transform: scale(0.98); background: var(--accent-hover); }
 
-.filters { display: flex; gap: 8px; margin-bottom: 15px; }
-.filters button { flex: 1; padding: 12px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(203, 213, 225, 0.6); color: var(--text-muted); font-weight: 900; font-size: 13px; transition: 0.2s; }
+.filters { display: flex; gap: 8px; margin-bottom: 14px; }
+.filters button { flex: 1; padding: 11px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(203, 213, 225, 0.6); color: var(--text-muted); font-weight: 900; font-size: 13px; transition: 0.2s; }
 body.dark-theme .filters button { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; }
 .filters button.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
 body.dark-theme .filters button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-.flight-block { border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 15px; background: var(--bg-color); overflow: hidden; }
+.flight-block { border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 14px; background: var(--bg-color); overflow: hidden; }
 .flight-block.urgent-block { border: 2px solid var(--late); }
 .buses-container { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
 
@@ -372,7 +351,8 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
 .tools-grid button:active { transform: scale(0.97); }
 .btn-whatsapp-img { background: #10b981; } .btn-whatsapp-text { background: #2563eb; } .btn-copy { background: #475569; }
 
-.status-box { margin-top: 14px; padding: 15px; background: var(--input-bg); border: 2px solid var(--border); border-radius: var(--radius-md); }
+.status-box { padding: 15px; background: var(--input-bg); border: 2px solid var(--border); border-radius: var(--radius-md); margin-bottom: 14px; }
+.status-box:last-child { margin-bottom: 0; }
 .status-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .status-box-header h3 { margin: 0; font-size: 14px; font-weight: 900; color: var(--primary); }
 .status-preview-text { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; line-height: 1.65; white-space: pre-wrap; direction: ltr; text-align: left; color: var(--text-main); max-height: 260px; overflow-y: auto; margin-bottom: 12px; font-weight: 700; }
@@ -384,17 +364,54 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
 .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
 .thumb-del { position: absolute; top: 3px; right: 3px; background: rgba(239, 68, 68, 0.9); color: #fff; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
+/* ----------------- قائمة المزيد ----------------- */
+.more-list { display: flex; flex-direction: column; gap: 10px; }
+.more-item-btn {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-main);
+  text-align: right;
+}
+.more-item-btn:active { transform: scale(0.985); }
+.more-item-right { display: flex; align-items: center; gap: 11px; }
+.more-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.more-icon-box svg { margin: 0; width: 20px; height: 20px; }
+.more-item-text b { display: block; font-size: 14px; font-weight: 900; color: var(--primary); margin-bottom: 2px; }
+.more-item-text span { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+.more-item-badge { font-size: 11px; font-weight: 900; padding: 4px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; }
+
 .empty-msg { text-align: center; padding: 25px 10px; color: var(--text-muted); font-size: 14px; font-weight: 800; }
 
-.toast { position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%) translateY(100px); background: #10b981 !important; color: #ffffff !important; padding: 14px 28px; border-radius: 30px; font-weight: 900; font-size: 14px; opacity: 0; transition: 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 10000; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4); pointer-events: none; text-align: center; width: max-content; max-width: 92%; border: 2px solid #059669; }
+.toast { position: fixed; bottom: calc(env(safe-area-inset-bottom, 10px) + 94px); left: 50%; transform: translateX(-50%) translateY(100px); background: #10b981 !important; color: #ffffff !important; padding: 13px 24px; border-radius: 30px; font-weight: 900; font-size: 13.5px; opacity: 0; transition: 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 10000; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4); pointer-events: none; text-align: center; width: max-content; max-width: 92%; border: 2px solid #059669; }
 .toast.err { background: #dc2626 !important; border-color: #991b1b !important; box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4); }
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-.modal-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(15, 23, 42, 0.85); z-index: 9999; display: none; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(8px); }
-.modal-box { background: var(--surface); padding: 25px 20px; border-radius: var(--radius-lg); width: 100%; max-width: 350px; text-align: center; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+.modal-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(15, 23, 42, 0.82); z-index: 9999; display: none; justify-content: center; align-items: center; padding: 18px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.modal-box { background: var(--surface); padding: 22px 18px; border-radius: 22px; width: 100%; max-width: 380px; text-align: center; border: 1px solid var(--border); box-shadow: var(--shadow-md); max-height: 90vh; overflow-y: auto; }
+.modal-head-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.modal-head-row h3 { margin: 0; color: var(--primary); font-size: 17px; font-weight: 900; }
+.modal-close-x { width: 32px; height: 32px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border); color: var(--text-muted); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; padding: 0 !important; margin: 0 !important; }
 .modal-box h3 { margin: 0 0 10px 0; color: var(--primary); font-size: 18px; font-weight: 900; }
 .modal-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; font-weight: 700; line-height: 1.6; }
-.modal-box button { width: 100%; padding: 16px; margin-bottom: 12px; border-radius: var(--radius-md); font-size: 15px; font-weight: 900; border: 2px solid var(--border); background: var(--input-bg); color: var(--text-main); }
+.modal-box button:not(.modal-close-x):not(.btn-primary) { width: 100%; padding: 15px; margin-bottom: 10px; border-radius: var(--radius-md); font-size: 15px; font-weight: 900; border: 2px solid var(--border); background: var(--input-bg); color: var(--text-main); }
 .modal-box button:active { transform: scale(0.97); }
 .modal-box button.btn-mosque { border-color: var(--early); background: var(--early-bg); color: var(--early); }
 .modal-box button.btn-groups { border-color: var(--normal); background: var(--normal-bg); color: var(--normal); }
@@ -406,6 +423,37 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
 </style>
 </head>
 <body>
+
+<!-- نافذة تسجيل باص جديد (تفتح مباشرة عند الضغط على زر + الأزرق في الوسط) -->
+<div id="add-bus-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-head-row">
+      <h3>تسجيل باص جديد</h3>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="panel-badge" id="nextflight">—</span>
+        <button type="button" class="modal-close-x" onclick="closeAddBusModal()" aria-label="إغلاق">✕</button>
+      </div>
+    </div>
+    <form id="entry">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="flight">رقم الرحلة</label>
+          <input id="flight" list="flight-list" class="form-input flight-upper-input" lang="en" dir="ltr" placeholder="SV123" maxlength="14" autocapitalize="characters" autocorrect="off" spellcheck="false" required autocomplete="off">
+          <datalist id="flight-list"></datalist>
+        </div>
+        <div class="form-field">
+          <label for="time">وقت الإقلاع (نظام 24 ساعة)</label>
+          <input id="time" type="text" inputmode="numeric" maxlength="5" placeholder="مثال: 14:30" class="form-input" required autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="pax">عدد الركاب</label>
+          <input id="pax" type="number" min="1" max="150" inputmode="numeric" placeholder="مثال: 48" class="form-input" required autocomplete="off">
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">حفظ البيانات ✓</button>
+    </form>
+  </div>
+</div>
 
 <!-- نافذة عرض جدول الشفتات التلقائي -->
 <div id="shift-modal" class="modal-overlay">
@@ -421,7 +469,7 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
   </div>
 </div>
 
-<!-- شاشة طلب الإشعارات والاتصال اللحظي الإجبارية -->
+<!-- شاشة طلب الإشعارات والاتصال اللحظي -->
 <div id="notif-modal" class="modal-overlay">
   <div class="modal-box">
     <h3>تفعيل الإشعارات الفورية 🔔</h3>
@@ -458,7 +506,7 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
 <!-- نافذة إضافة رحلة مشتركة على الباص -->
 <div id="shared-flight-modal" class="modal-overlay">
   <div class="modal-box">
-    <h3>إضافة رحلة مشتركة 🚌</h3>
+    <h3>إضافة رحلة مشتركة</h3>
     <p id="shared-modal-sub">أدخل بيانات الرحلة المشتركة على هذا الباص:</p>
     <div class="form-grid" style="text-align:right; margin-bottom:16px;">
       <div class="form-field">
@@ -479,136 +527,265 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
   </div>
 </div>
 
-<header>
-  <div class="header-content">
-    <div class="right-titles">
-      <h1>عمليات الساحات الخارجية والمواصلات</h1>
-      <p>
-        منطقة الفرز صالة 4
+<!-- الهيدر العصري الجديد بصورة المطار المتدرجة -->
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="hero-top-row">
+      <div class="hero-title-wrap">
+        <span class="hero-accent-bar"></span>
+        <h1>عمليات الساحات الخارجية<br>والمواصلات</h1>
+      </div>
+      <div class="header-actions">
+        <button class="glass-circle-btn" onclick="forceAppUpdate()" title="تحديث إجباري للصفحة">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </button>
+        <button class="glass-circle-btn" onclick="toggleTheme()" title="تغيير المظهر">
+          <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-mid-row">
+      <div class="hero-badges-right">
+        <span class="loc-glass-pill">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          منطقة الفرز صالة 4
+        </span>
         <span id="active-shift-badge" class="shift-badge-header" onclick="openShiftInfoModal()" title="جدول الشفتات التلقائي">Shift</span>
-        <span id="last-update-badge" class="last-update-pill" title="وقت تسجيل آخر باص">آخر تحديث: --:--</span>
         <span id="overlap-badge" class="overlap-pill">ساعة تسليم</span>
-      </p>
+      </div>
     </div>
-    <div class="header-actions">
-      <button class="theme-toggle" onclick="forceAppUpdate()" title="تحديث إجباري للصفحة">
-        <svg viewBox="0 0 24 24" style="margin:0; width:19px; height:19px;"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-      </button>
-      <button id="compact-toggle-btn" class="theme-toggle" onclick="toggleCompactMode()" title="الوضع المختصر للرحلات">
-        <svg viewBox="0 0 24 24" style="margin:0; width:19px; height:19px;"><path d="M4 6h16v2.2H4V6zm0 4.9h16v2.2H4v-2.2zm0 4.9h16V18H4v-2.2z"/></svg>
-      </button>
-      <button class="theme-toggle" onclick="toggleTheme()" title="تغيير المظهر">
-        <svg viewBox="0 0 24 24" style="margin:0; width:19px; height:19px;"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-      </button>
+
+    <div class="hero-info-bar">
+      <div class="info-bar-right">
+        <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        <span id="last-update-badge">آخر تحديث: --:--</span>
+      </div>
+      <span class="info-bar-divider"></span>
+      <div class="info-bar-left">
+        <span id="clock-date">جاري التحميل...</span>
+        <span class="info-bar-time">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          <span id="clock-hm">--:--</span>
+        </span>
+      </div>
     </div>
-  </div>
-  <div id="clock">
-    <span id="clock-time">جاري التحميل...</span>
-    <div class="status-chips">
+
+    <div class="hero-sub-status">
       <span id="gps-badge" class="gps-pill wait" onclick="refreshGPS(true)" title="اضغط لتحديث الموقع الجغرافي">📡 جاري تحديد الموقع...</span>
-      <span style="font-size:11px; color:#34d399;"><i class="live-dot"></i>متصل</span>
+      <span style="color:#34d399; display:inline-flex; align-items:center;"><i class="live-dot"></i>متصل لحظياً</span>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- مربعات الإحصائيات بالأيقونات الأحادية غير الملونة -->
   <div class="kpi-grid">
-    <div class="kpi-card"><b id="kbus">0</b><span>الباصات</span></div>
-    <div class="kpi-card"><b id="kpax">0</b><span>الركاب</span></div>
-    <div class="kpi-card"><b id="kflight">0</b><span>الرحلات</span></div>
-    <div class="kpi-card"><b id="klate">0</b><span>متأخر</span></div>
+    <div class="kpi-card">
+      <svg class="kpi-icon" viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>
+      <b id="kbus">0</b>
+      <span>الباصات</span>
+    </div>
+    <div class="kpi-card">
+      <svg class="kpi-icon" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      <b id="kpax">0</b>
+      <span>الركاب</span>
+    </div>
+    <div class="kpi-card">
+      <svg class="kpi-icon" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      <b id="kflight">0</b>
+      <span>الرحلات</span>
+    </div>
+    <div class="kpi-card kpi-late">
+      <svg class="kpi-icon" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+      <b id="klate">0</b>
+      <span>متأخر</span>
+    </div>
   </div>
 
-  <!-- الوضع المختصر للرحلات (للقراءة السريعة بدون تعديل) -->
-  <section class="panel" id="compact-view-panel">
-    <div class="panel-header">
-      <h2>ملخص الرحلات النشطة</h2>
-      <button type="button" class="compact-back-btn" onclick="toggleCompactMode()">الوضع الكامل ↩</button>
-    </div>
-    <div id="compact-flights-list" class="compact-list"></div>
-  </section>
+  <!-- 1. تبويب الرئيسية: الرحلات النشطة + سجل المغادرة والمحذوفات -->
+  <div id="tab-home" class="tab-view active-tab">
+    <section class="panel" id="full-active-panel" style="padding:16px 14px;">
+      <div class="filters" id="filters">
+        <button data-f="all" class="active" onclick="setFilter('all')">الكل</button>
+        <button data-f="late" onclick="setFilter('late')">المتأخرة</button>
+        <button data-f="shared" onclick="setFilter('shared')">المشتركة</button>
+      </div>
+      <div id="active"></div>
+    </section>
 
-  <section class="panel" id="add-section">
-    <div class="panel-header">
-      <h2>تسجيل باص جديد</h2>
-      <span class="panel-badge" id="nextflight">—</span>
-    </div>
-    <form id="entry">
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="flight">رقم الرحلة</label>
-          <input id="flight" list="flight-list" class="form-input flight-upper-input" lang="en" dir="ltr" placeholder="SV123" maxlength="14" autocapitalize="characters" autocorrect="off" spellcheck="false" required autocomplete="off">
-          <datalist id="flight-list"></datalist>
+    <details class="panel" id="done-panel">
+      <summary class="panel-header">
+        <h2>سجل المغادرة والمحذوفات (الأحدث في الأعلى)</h2>
+        <span class="panel-badge" id="donecount">0</span>
+      </summary>
+      <div id="done"></div>
+    </details>
+  </div>
+
+  <!-- 2. تبويب الرحلات: الملخص المختصر السريع (بديل زر الخطوط السابق) -->
+  <div id="tab-flights" class="tab-view">
+    <section class="panel" style="padding:14px 12px;">
+      <div class="panel-header">
+        <h2>ملخص الرحلات النشطة</h2>
+        <span class="panel-badge" id="compact-count-badge">0 رحلة</span>
+      </div>
+      <div id="compact-flights-list" class="compact-list"></div>
+    </section>
+  </div>
+
+  <!-- 3. تبويب التقارير: التقارير اليومية الرسمية كما كانت مرتبة -->
+  <div id="tab-reports" class="tab-view">
+    <section class="panel" style="padding:16px 14px;">
+      <div class="panel-header">
+        <h2>التقارير اليومية الرسمية</h2>
+        <span class="panel-badge" id="reports-shift-badge">Shift</span>
+      </div>
+
+      <div class="status-box">
+        <div class="status-box-header">
+          <h3>📋 T4 Landside Status Report</h3>
+          <span class="panel-badge" id="next-hour-badge">Auto Time</span>
         </div>
-        <div class="form-field">
-          <label for="time">وقت الإقلاع (نظام 24 ساعة)</label>
-          <input id="time" type="text" inputmode="numeric" maxlength="5" placeholder="مثال: 14:30" class="form-input" required autocomplete="off">
+        <div id="status-report-preview" class="status-preview-text"></div>
+        <div class="tools-grid" style="margin-top:0; margin-bottom:12px;">
+          <button type="button" onclick="copyStatusReport()" class="btn-copy">نسخ التقرير الأساسي</button>
+          <button type="button" onclick="shareStatusWhatsApp()" class="btn-whatsapp-text">واتساب (نص فقط)</button>
         </div>
-        <div class="form-field">
-          <label for="pax">عدد الركاب</label>
-          <input id="pax" type="number" min="1" max="150" inputmode="numeric" placeholder="مثال: 48" class="form-input" required autocomplete="off">
+        <div class="photo-merger-card">
+          <input type="file" id="status-photos-input" accept="image/*" multiple style="display:none" onchange="handleStatusPhotos(event)">
+          <button type="button" class="photo-Upload-btn" onclick="document.getElementById('status-photos-input').click()">
+            📸 إضافة صور من الاستديو لدمجها مع التقرير
+          </button>
+          <div id="status-thumbs" class="thumbs-grid"></div>
+          <button type="button" id="btn-merge-share" onclick="mergePhotosAndShareStatus()" class="btn-whatsapp-img" style="width:100%; margin-top:12px; padding:14px; border-radius:10px; font-weight:900; font-size:14px; color:#fff; display:none;">
+            🚀 دمج الصور وإرسالها مع التقرير للواتساب
+          </button>
         </div>
       </div>
-      <button type="submit" class="btn-primary">حفظ البيانات</button>
-    </form>
-  </section>
 
-  <section class="panel" id="full-active-panel" style="padding:20px 16px;">
-    <div class="filters" id="filters">
-      <button data-f="all" class="active" onclick="setFilter('all')">الكل</button>
-      <button data-f="late" onclick="setFilter('late')">المتأخرة</button>
-      <button data-f="shared" onclick="setFilter('shared')">المشتركة</button>
-    </div>
-    <div id="active"></div>
-  </section>
-
-  <!-- سجل المغادرة والمحذوفات: تبقى فيه كل الباصات المغادرة والمحذوفة حتى نهاية الشفت -->
-  <details class="panel" id="done-panel">
-    <summary class="panel-header">
-      <h2>سجل المغادرة والمحذوفات (الأحدث في الأعلى)</h2>
-      <span class="panel-badge" id="donecount">0</span>
-    </summary>
-    <div id="done"></div>
-  </details>
-
-  <details class="panel" id="reports-panel">
-    <summary class="panel-header"><h2>التقارير اليومية الرسمية</h2></summary>
-
-    <div class="status-box">
-      <div class="status-box-header">
-        <h3>📋 T4 Landside Status Report</h3>
-        <span class="panel-badge" id="next-hour-badge">Auto Time</span>
+      <div class="status-box">
+        <div class="status-box-header">
+          <h3>🚌 تقرير رحلات الموقع (Landside Ops Report)</h3>
+          <span class="panel-badge">English Text</span>
+        </div>
+        <div id="site-flights-preview" class="status-preview-text"></div>
+        <div class="tools-grid" style="margin-top:0;">
+          <button type="button" onclick="copySiteFlightsReport()" class="btn-copy">نسخ رحلات الموقع</button>
+          <button type="button" onclick="shareSiteFlightsWhatsApp()" class="btn-whatsapp-text">إرسال للواتساب</button>
+        </div>
       </div>
-      <div id="status-report-preview" class="status-preview-text"></div>
-      <div class="tools-grid" style="margin-top:0; margin-bottom:12px;">
-        <button type="button" onclick="copyStatusReport()" class="btn-copy">نسخ التقرير الأساسي</button>
-        <button type="button" onclick="shareStatusWhatsApp()" class="btn-whatsapp-text">واتساب (نص فقط)</button>
+    </section>
+  </div>
+
+  <!-- 4. تبويب المزيد: أدوات مساندة واضحة وبسيطة بدون تشتيت -->
+  <div id="tab-more" class="tab-view">
+    <section class="panel" style="padding:16px 14px;">
+      <div class="panel-header">
+        <h2>إعدادات وأدوات الفرز</h2>
+        <span class="panel-badge">T4 Ops</span>
       </div>
-      <div class="photo-merger-card">
-        <input type="file" id="status-photos-input" accept="image/*" multiple style="display:none" onchange="handleStatusPhotos(event)">
-        <button type="button" class="photo-Upload-btn" onclick="document.getElementById('status-photos-input').click()">
-          📸 إضافة صور من الاستديو لدمجها مع التقرير
+      <div class="more-list">
+        <button type="button" class="more-item-btn" onclick="openShiftInfoModal()">
+          <div class="more-item-right">
+            <span class="more-icon-box"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></span>
+            <div class="more-item-text">
+              <b>جدول الشفتات التلقائي</b>
+              <span>التبديل التلقائي وترحيل الباصات كل 8 ساعات</span>
+            </div>
+          </div>
+          <span id="more-shift-val" class="more-item-badge" style="direction:ltr;">Shift</span>
         </button>
-        <div id="status-thumbs" class="thumbs-grid"></div>
-        <button type="button" id="btn-merge-share" onclick="mergePhotosAndShareStatus()" class="btn-whatsapp-img" style="width:100%; margin-top:12px; padding:14px; border-radius:10px; font-weight:900; font-size:14px; color:#fff; display:none;">
-          🚀 دمج الصور وإرسالها مع التقرير للواتساب
+
+        <button type="button" class="more-item-btn" onclick="jumpToDepartureLog()">
+          <div class="more-item-right">
+            <span class="more-icon-box"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></span>
+            <div class="more-item-text">
+              <b>سجل المغادرة والمحذوفات</b>
+              <span>عرض الباصات المغادرة والمنتهية لهذا الشفت</span>
+            </div>
+          </div>
+          <span id="more-done-val" class="more-item-badge">0 باص</span>
+        </button>
+
+        <button type="button" class="more-item-btn" onclick="refreshGPS(true)">
+          <div class="more-item-right">
+            <span class="more-icon-box"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>
+            <div class="more-item-text">
+              <b>تحديث الموقع الجغرافي (GPS)</b>
+              <span>إعادة التحقق من تواجدك داخل نطاق الفرز</span>
+            </div>
+          </div>
+          <span id="more-gps-val" class="more-item-badge">جاري الفحص</span>
+        </button>
+
+        <button type="button" class="more-item-btn" onclick="testOrEnableNotifications()">
+          <div class="more-item-right">
+            <span class="more-icon-box"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></span>
+            <div class="more-item-text">
+              <b>الإشعارات الفورية والصوت</b>
+              <span>تفعيل أو تجربة نغمة تنبيه الباصات الجديدة</span>
+            </div>
+          </div>
+          <span id="more-notif-val" class="more-item-badge">فحص</span>
+        </button>
+
+        <button type="button" class="more-item-btn" onclick="toggleTheme()">
+          <div class="more-item-right">
+            <span class="more-icon-box"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+            <div class="more-item-text">
+              <b>المظهر (ليلي / نهاري)</b>
+              <span>التبديل بين الوضع الفاتح والمظلم</span>
+            </div>
+          </div>
+          <span id="more-theme-val" class="more-item-badge">فاتح</span>
+        </button>
+
+        <button type="button" class="more-item-btn" onclick="forceAppUpdate()">
+          <div class="more-item-right">
+            <span class="more-icon-box"><svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></span>
+            <div class="more-item-text">
+              <b>تحديث إجباري للتطبيق</b>
+              <span>سحب آخر التعديلات للشاشة الرئيسية مباشرة</span>
+            </div>
+          </div>
+          <span class="more-item-badge">تحديث</span>
         </button>
       </div>
-    </div>
-
-    <div class="status-box" style="margin-top:16px;">
-      <div class="status-box-header">
-        <h3>🚌 تقرير رحلات الموقع (Landside Ops Report)</h3>
-        <span class="panel-badge">English Text</span>
-      </div>
-      <div id="site-flights-preview" class="status-preview-text"></div>
-      <div class="tools-grid" style="margin-top:0;">
-        <button type="button" onclick="copySiteFlightsReport()" class="btn-copy">نسخ رحلات الموقع</button>
-        <button type="button" onclick="shareSiteFlightsWhatsApp()" class="btn-whatsapp-text">إرسال للواتساب</button>
-      </div>
-    </div>
-  </details>
+    </section>
+  </div>
 </main>
+
+<!-- شريط التنقل السفلي العائم مع زر الإضافة الدائري في المنتصف -->
+<nav class="bottom-nav-wrap" aria-label="التنقل الرئيسي">
+  <div class="bottom-nav">
+    <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>الرئيسية</span>
+    </button>
+
+    <button type="button" class="nav-item" data-tab="flights" onclick="switchTab('flights')">
+      <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      <span>الرحلات</span>
+    </button>
+
+    <div class="nav-fab-slot">
+      <button type="button" class="nav-fab-btn" onclick="openAddBusModal()" title="تسجيل باص جديد" aria-label="تسجيل باص جديد">
+        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      </button>
+    </div>
+
+    <button type="button" class="nav-item" data-tab="reports" onclick="switchTab('reports')">
+      <svg viewBox="0 0 24 24"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+      <span>التقارير</span>
+    </button>
+
+    <button type="button" class="nav-item" data-tab="more" onclick="switchTab('more')">
+      <svg viewBox="0 0 24 24"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      <span>المزيد</span>
+    </button>
+  </div>
+</nav>
 
 <!-- نافذة الوجهة -->
 <div id="dest-modal" class="modal-overlay">
@@ -648,7 +825,6 @@ const AUTO_ARCHIVE_BEFORE_STD_MS = 60 * 60 * 1000;
 const removingBusIds = new Set();
 const migratingBusIds = new Set();
 
-// التحقق الصارم من سلامة سجل الباص لمنع أي عرض أو تسلل لبيانات undefined
 function isValidBusRecord(b) {
   if (!b || typeof b !== 'object') return false;
   const f = String(b.flight || '').trim();
@@ -665,6 +841,43 @@ function getValidExtras(b) {
     : [];
 }
 
+// ----------------- نظام التنقل بين التبويبات وفتح نافذة التسجيل -----------------
+let activeTab = 'home';
+
+window.switchTab = function(tabName) {
+  activeTab = tabName;
+  document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active-tab'));
+  const target = $('tab-' + tabName);
+  if (target) target.classList.add('active-tab');
+  document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updateMorePanelStats();
+};
+
+window.openAddBusModal = function() {
+  startBackgroundKeepAlive();
+  $('add-bus-modal').style.display = 'flex';
+  setTimeout(() => {
+    const f = $('flight');
+    if (f) f.focus();
+  }, 120);
+};
+
+window.closeAddBusModal = function() {
+  $('add-bus-modal').style.display = 'none';
+};
+
+window.jumpToDepartureLog = function() {
+  switchTab('home');
+  const dp = $('done-panel');
+  if (dp) {
+    dp.open = true;
+    setTimeout(() => dp.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  }
+};
+
 // ----------------- تحديث إجباري للصفحة لتجاوز كاش الشاشة الرئيسية -----------------
 window.forceAppUpdate = function() {
   showToast('جاري سحب آخر التحديثات...');
@@ -672,14 +885,6 @@ window.forceAppUpdate = function() {
   setTimeout(() => {
     window.location.replace(cleanUrl);
   }, 350);
-};
-
-// ----------------- تبديل الوضع المختصر للرحلات -----------------
-window.toggleCompactMode = function() {
-  const isCompact = document.body.classList.toggle('compact-mode');
-  const btn = $('compact-toggle-btn');
-  if (btn) btn.classList.toggle('active-compact', isCompact);
-  showToast(isCompact ? 'تم تفعيل الوضع المختصر للرحلات' : 'تم العودة للوضع الكامل');
 };
 
 // ----------------- التحويل المخفي لرقم الرحلة (إنجليزي كبيتل + أرقام إنجليزية) -----------------
@@ -781,19 +986,27 @@ function calcDistanceMeters(lat1, lon1, lat2, lon2) {
 
 function updateGpsBadgeUI() {
   const el = $('gps-badge');
-  if (!el) return;
-  if (gpsState.status === 'ok') {
-    el.className = 'gps-pill ok';
-    el.textContent = '📍 داخل الفرز';
-  } else if (gpsState.status === 'out') {
-    el.className = 'gps-pill out';
-    el.textContent = 'خارج الفرز';
-  } else if (gpsState.status === 'denied') {
-    el.className = 'gps-pill out';
-    el.textContent = 'فعّل الـ GPS';
-  } else {
-    el.className = 'gps-pill wait';
-    el.textContent = '📡 جاري تحديد الموقع...';
+  const moreEl = $('more-gps-val');
+  if (el) {
+    if (gpsState.status === 'ok') {
+      el.className = 'gps-pill ok';
+      el.textContent = '📍 داخل الفرز';
+    } else if (gpsState.status === 'out') {
+      el.className = 'gps-pill out';
+      el.textContent = 'خارج الفرز';
+    } else if (gpsState.status === 'denied') {
+      el.className = 'gps-pill out';
+      el.textContent = 'فعّل الـ GPS';
+    } else {
+      el.className = 'gps-pill wait';
+      el.textContent = '📡 جاري تحديد الموقع...';
+    }
+  }
+  if (moreEl) {
+    if (gpsState.status === 'ok') moreEl.textContent = 'داخل الفرز ✓';
+    else if (gpsState.status === 'out') moreEl.textContent = 'خارج الفرز';
+    else if (gpsState.status === 'denied') moreEl.textContent = 'غير مفعل';
+    else moreEl.textContent = 'جاري الفحص';
   }
 }
 
@@ -995,6 +1208,39 @@ window.openShiftInfoModal = function() {
   $('shift-modal').style.display = 'flex';
 };
 
+function updateMorePanelStats() {
+  const ms = $('more-shift-val'); if (ms) ms.textContent = activeShift;
+  const rs = $('reports-shift-badge'); if (rs) rs.textContent = activeShift;
+  const mt = $('more-theme-val'); if (mt) mt.textContent = document.body.classList.contains('dark-theme') ? 'ليلي' : 'فاتح';
+  const mn = $('more-notif-val');
+  if (mn) {
+    if (!('Notification' in window)) mn.textContent = 'غير مدعوم';
+    else if (Notification.permission === 'granted') mn.textContent = 'مفعّل ✓';
+    else if (Notification.permission === 'denied') mn.textContent = 'مرفوض';
+    else mn.textContent = 'تفعيل';
+  }
+  updateGpsBadgeUI();
+}
+
+window.testOrEnableNotifications = function() {
+  startBackgroundKeepAlive();
+  if (!('Notification' in window)) {
+    playInstantAlertSound();
+    showToast('تم تشغيل نغمة التنبيه ✓');
+    return;
+  }
+  if (Notification.permission === 'granted') {
+    playInstantAlertSound();
+    showToast('الإشعارات مفعّلة ونغمة التنبيه تعمل ✓');
+  } else if (Notification.permission === 'default') {
+    requestNotificationPermission();
+  } else {
+    playInstantAlertSound();
+    showToast('الإشعارات محجوبة من إعدادات المتصفح — الصوت الداخلي يعمل ✓');
+  }
+  updateMorePanelStats();
+};
+
 // التبديل الإلزامي للشفت: ترحيل النشط وتصفير سجل المغادرة والمحذوفات للشفت المنتهي
 function enforceAutoShiftHandover(notifyOnRollover = false) {
   const win = getShiftWindowInfo();
@@ -1050,7 +1296,7 @@ function enforceAutoShiftHandover(notifyOnRollover = false) {
   }
 }
 
-// نقل تلقائي إلى سجل المغادرة والمحذوفات عند بقاء 59 دقيقة (أقل من ساعة) على الإقلاع بدون حذف نهائي
+// نقل تلقائي إلى سجل المغادرة والمحذوفات عند بقاء 59 دقيقة (أقل من ساعة) على الإقلاع
 function archiveExpiredActiveBuses(notifyUser = false) {
   const now = Date.now();
   const movedFlights = [];
@@ -1097,6 +1343,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('active-shift-badge').textContent = activeShift;
   refreshGPS(false);
   checkNotificationPermission();
+  updateMorePanelStats();
 });
 
 function checkNotificationPermission() {
@@ -1115,6 +1362,7 @@ window.requestNotificationPermission = function() {
         playInstantAlertSound();
         showToast('تم تفعيل الإشعارات الفورية والصوت ✓');
       }
+      updateMorePanelStats();
     });
   } else {
     $('notif-modal').style.display = 'none';
@@ -1144,7 +1392,6 @@ const svgPrint = '<svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6
 const svgClock = '<svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>';
 const svgUsers = '<svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>';
 
-// دالة موحدة لرسم صفوف الرحلات المشتركة بالتفاصيل الكاملة (مشترك | الرحلة | الوقت | الركاب)
 function renderSharedRowsHtml(extras) {
   if (!extras || !extras.length) return '';
   return `<div class="shared-rows-wrap">` + extras.map(x => `
@@ -1170,6 +1417,7 @@ window.showToast = function(msg, isError = false) {
 window.toggleTheme = function() {
   document.body.classList.toggle('dark-theme');
   localStorage.setItem('theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+  updateMorePanelStats();
 };
 if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-theme');
 
@@ -1269,7 +1517,6 @@ window.saveFlightEdit = function() {
   showToast('تم تعديل بيانات الرحلة والوقت بنجاح ✓');
 };
 
-// نافذة إضافة رحلة مشتركة
 let pendingSharedBusId = null;
 
 window.openSharedFlightModal = function(busId) {
@@ -1440,9 +1687,14 @@ function updateLiveTimersUI() {
   const shiftBuses = buses.filter(b => isValidBusRecord(b) && !b.done);
   const upcoming=shiftBuses.flatMap(b=>[{flight:b.flight,dep:dep(b)},...getValidExtras(b).map(x=>({flight:x.flight,dep:Number(x.departure)||departure(x.time,created(b))}))]).filter(x=>x.dep>Date.now()).sort((a,b)=>a.dep-b.dep);
   $('nextflight').textContent=upcoming.length?`القادمة: ${upcoming[0].flight}`:'—';
-  
-  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false };
-  $('clock-time').textContent = new Intl.DateTimeFormat('ar-SA-u-nu-latn', options).format(new Date());
+
+  const now = new Date();
+  $('clock-date').textContent = new Intl.DateTimeFormat('ar-SA-u-nu-latn', {
+    timeZone: 'Asia/Riyadh', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  }).format(now);
+  $('clock-hm').textContent = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hour12: false
+  }).format(now);
 
   if (activeShift) {
     const allShiftBuses = buses.filter(b => isValidBusRecord(b) && (!b.done || ((b.shift || 'Shift A') === activeShift && (Number(b.doneAt) || created(b)) >= currentShiftWindow.startUtcMs)));
@@ -1476,7 +1728,6 @@ function render(){
 
   $('flight-list').innerHTML = [...new Set(allActive.map(b=>b.flight))].map(f=>`<option value="${esc(f)}">`).join('');
 
-  // تجهيز جميع مجموعات الرحلات النشطة ومرتبة (المتأخرة أولاً ثم الأقرب إقلاعاً)
   const allActiveGroups = groupBy(allActive).sort((a, b) => {
     const aLate = a.some(x => classification(x) === 'late') ? 0 : 1;
     const bLate = b.some(x => classification(x) === 'late') ? 0 : 1;
@@ -1484,7 +1735,9 @@ function render(){
     return dep(a[0]) - dep(b[0]);
   });
 
-  // عرض القائمة المختصرة مع صفوف الرحلات المشتركة الكاملة تحت الرحلة الأساسية
+  const ccb = $('compact-count-badge');
+  if (ccb) ccb.textContent = `${allActiveGroups.length} رحلة`;
+
   $('compact-flights-list').innerHTML = allActiveGroups.length ? allActiveGroups.map(g => {
     const b = g[0];
     const basePax = g.reduce((sum, x) => sum + Number(x.pax || 0), 0);
@@ -1531,6 +1784,8 @@ function render(){
   $('kflight').textContent = new Set(allActive.flatMap(b=>[b.flight,...getValidExtras(b).map(x=>x.flight)])).size;
   $('klate').textContent = allActive.filter(b=>classification(b)==='late').length;
   $('donecount').textContent = done.length;
+  const mdv = $('more-done-val');
+  if (mdv) mdv.textContent = `${done.length} باص`;
 
   $('active').innerHTML=groups.length?groups.map(g=>{
     const b = g[0];
@@ -1562,7 +1817,7 @@ function render(){
       <div class="buses-container">${g.map((x,i)=>busCard(x,i)).join('')}</div>
       <button class="add-bus-btn" data-action="addsame" data-id="${esc(b.id)}">+ إضافة باص لهذه الرحلة</button>
     </div>`;
-  }).join('') : '<div class="empty-msg">لا توجد باصات مسجلة حالياً في هذا الشفت.</div>';
+  }).join('') : '<div class="empty-msg">لا توجد باصات مسجلة حالياً في هذا الشفت — اضغط (+) بالأسفل للتسجيل.</div>';
 
   $('done').innerHTML=done.length?done.map(b=>{
     let dTime = '--:--';
@@ -1611,14 +1866,12 @@ function render(){
     </details>`;
   }).join('') : '<div class="empty-msg">سجل المغادرة والمحذوفات فارغ لهذا الشفت.</div>';
 
+  updateMorePanelStats();
   updateLiveTimersUI();
 }
 
 function tick(){
-  // فحص وتبديل الشفت إجبارياً فور حلول 06:30 أو 14:30 أو 22:30
   enforceAutoShiftHandover(true);
-
-  // نقل أي باص نشط تبقى على إقلاعه 59 دقيقة أو أقل تلقائياً إلى سجل المغادرة والمحذوفات
   archiveExpiredActiveBuses(true);
 
   const p = parts(new Date());
@@ -1862,7 +2115,13 @@ $('entry').addEventListener('submit',e=>{
   const newBus = {id:newId(), flight, time, pax, departure:depMs, createdAt:nowMs, done:false, extra:[], addedBy: mySessionId, shift: activeShift};
   notifiedBusIds.add(String(newBus.id));
   broadcastInstantBusAlert(newBus);
-  db.ref('buses/' + newBus.id).set(newBus).then(() => showToast('تم تسجيل باص ' + flight + ' (' + pax + ' راكب) ✓')).catch(() => showToast('خطأ في الاتصال', true));
+  db.ref('buses/' + newBus.id).set(newBus)
+    .then(() => {
+      showToast('تم تسجيل باص ' + flight + ' (' + pax + ' راكب) ✓');
+      closeAddBusModal();
+      if (activeTab !== 'home' && activeTab !== 'flights') switchTab('home');
+    })
+    .catch(() => showToast('خطأ في الاتصال', true));
   e.target.reset();
 });
 
