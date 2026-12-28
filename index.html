@@ -154,7 +154,7 @@ header.hero-header {
 
 main { max-width: 800px; margin: 0 auto; padding: 0 14px; }
 
-/* ----------------- مربعات الإحصائيات بأيقونات أحادية متناسقة ----------------- */
+/* ----------------- مربعات الإحصائيات بالأيقونات الأحادية غير الملونة ----------------- */
 .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 14px; }
 .kpi-card {
   background: var(--surface);
@@ -262,18 +262,45 @@ body.dark-theme .compact-flight-code { background: rgba(15, 23, 42, 0.35); borde
 .compact-dep-time { font-size: 13px; font-weight: 900; color: var(--primary); background: rgba(15, 23, 42, 0.06); border: 1px solid var(--border); padding: 6px 8px; border-radius: 10px; direction: ltr; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
 body.dark-theme .compact-dep-time { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.25); }
 .compact-dep-time svg { width: 13px; height: 13px; margin: 0; opacity: 0.85; flex-shrink: 0; }
-.compact-pax-pill { font-size: 12px; font-weight: 900; color: #ffffff; background: var(--accent); padding: 6px 9px; border-radius: 10px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28); }
+.compact-pax-pill { font-size: 12px; font-weight: 900; color: #ffffff; background: var(--accent); border: 1px solid transparent; padding: 6px 9px; border-radius: 10px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28); }
 .compact-pax-pill svg { width: 14px; height: 14px; margin: 0; flex-shrink: 0; }
+
+/* التمييز الأخضر الخفيف لتشييك الباصات بدون أي تغيير في الشكل أو المقاس */
+.chk-tap { cursor: pointer; user-select: none; -webkit-user-select: none; transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease; }
+.chk-bus-num { display: inline-block; padding: 0 4px; border-radius: 5px; border: 1px solid transparent; }
+.is-checked-soft {
+  background: rgba(16, 185, 129, 0.22) !important;
+  border-color: rgba(16, 185, 129, 0.62) !important;
+  color: #065f46 !important;
+  box-shadow: none !important;
+}
+body.dark-theme .is-checked-soft {
+  background: rgba(16, 185, 129, 0.24) !important;
+  border-color: rgba(52, 211, 153, 0.6) !important;
+  color: #6ee7b7 !important;
+  box-shadow: none !important;
+}
+.clear-checks-pill {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--early);
+  background: var(--early-bg);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  padding: 4px 9px;
+  border-radius: 8px;
+  display: none;
+}
 
 /* صفوف الرحلات المشتركة باللون الأصفر */
 .shared-rows-wrap { display: flex; flex-direction: column; gap: 6px; width: 100%; }
-.shared-flight-row { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto auto; align-items: center; gap: 6px; background: var(--shared-bg); border: 1px dashed var(--shared-border); border-right: 4px solid var(--shared); border-radius: 10px; padding: 6px 8px; }
-.shared-tag-pill { font-size: 11px; font-weight: 900; color: var(--shared); background: rgba(245, 158, 11, 0.14); border: 1px solid var(--shared-border); padding: 4px 7px; border-radius: 8px; white-space: nowrap; text-align: center; }
-.shared-flight-code { font-size: 14px; font-weight: 900; color: var(--primary); direction: ltr; text-align: center; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shared-flight-row { display: grid; grid-template-columns: auto minmax(56px, 1fr) auto auto; align-items: center; gap: 6px; background: var(--shared-bg); border: 1px dashed var(--shared-border); border-right: 4px solid var(--shared); border-radius: 10px; padding: 6px 8px; }
+.shared-tag-pill { font-size: 10.5px; font-weight: 900; color: var(--shared); background: rgba(245, 158, 11, 0.14); border: 1px solid var(--shared-border); padding: 3px 6px; border-radius: 8px; white-space: nowrap; text-align: center; line-height: 1.2; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
+.shared-term-sub { font-size: 9.5px; font-weight: 900; color: var(--text-main); opacity: 0.92; margin-top: 1px; }
+.shared-flight-code { font-size: 14px; font-weight: 900; color: var(--primary); border: 1px solid transparent; border-radius: 7px; padding: 3px 5px; direction: ltr; text-align: center; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .shared-time-pill { font-size: 12px; font-weight: 900; color: var(--primary); background: rgba(15, 23, 42, 0.06); border: 1px solid var(--shared-border); padding: 4px 7px; border-radius: 8px; direction: ltr; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
 body.dark-theme .shared-time-pill { background: rgba(15, 23, 42, 0.45); }
 .shared-time-pill svg { width: 12px; height: 12px; margin: 0; opacity: 0.85; flex-shrink: 0; }
-.shared-pax-pill { font-size: 11px; font-weight: 900; color: #0f172a; background: #f59e0b; padding: 4px 8px; border-radius: 8px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.shared-pax-pill { font-size: 11px; font-weight: 900; color: #0f172a; background: #f59e0b; border: 1px solid transparent; padding: 4px 8px; border-radius: 8px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
 .shared-pax-pill svg { width: 13px; height: 13px; margin: 0; flex-shrink: 0; }
 
 .compact-sub-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 18px; }
@@ -286,7 +313,7 @@ body.dark-theme .compact-mini-timer { background: rgba(15, 23, 42, 0.45); border
 
 /* ----------------- الألواح والنماذج ----------------- */
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow-md); transition: 0.3s; }
-.panel-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
 .panel-header h2 { font-size: 16px; font-weight: 900; margin: 0; color: var(--primary); }
 .panel-badge { font-size: 12px; font-weight: 900; color: var(--accent); background: var(--normal-bg); padding: 4px 10px; border-radius: 8px; direction: ltr; }
 details.panel summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
@@ -411,14 +438,49 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
 .modal-close-x { width: 32px; height: 32px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border); color: var(--text-muted); font-weight: 900; font-size: 15px; display: flex; align-items: center; justify-content: center; padding: 0 !important; margin: 0 !important; }
 .modal-box h3 { margin: 0 0 10px 0; color: var(--primary); font-size: 18px; font-weight: 900; }
 .modal-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; font-weight: 700; line-height: 1.6; }
-.modal-box button:not(.modal-close-x):not(.btn-primary) { width: 100%; padding: 15px; margin-bottom: 10px; border-radius: var(--radius-md); font-size: 15px; font-weight: 900; border: 2px solid var(--border); background: var(--input-bg); color: var(--text-main); }
+.modal-box button:not(.modal-close-x):not(.btn-primary):not(.btn-change-term) { width: 100%; padding: 15px; margin-bottom: 10px; border-radius: var(--radius-md); font-size: 15px; font-weight: 900; border: 2px solid var(--border); background: var(--input-bg); color: var(--text-main); }
 .modal-box button:active { transform: scale(0.97); }
 .modal-box button.btn-mosque { border-color: var(--early); background: var(--early-bg); color: var(--early); }
 .modal-box button.btn-groups { border-color: var(--normal); background: var(--normal-bg); color: var(--normal); }
 .btn-notif { border-color: #10b981 !important; background: #10b981 !important; color: #fff !important; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
 
+/* أزرار اختيار صالة الرحلة المشتركة */
+.btn-terminal-choice {
+  border-color: var(--shared-border) !important;
+  background: var(--shared-bg) !important;
+  color: var(--primary) !important;
+  font-size: 16px !important;
+  padding: 16px !important;
+}
+.btn-terminal-choice:active {
+  background: #f59e0b !important;
+  color: #0f172a !important;
+}
+.selected-term-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--shared-bg);
+  border: 1px solid var(--shared-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--shared);
+}
+.btn-change-term {
+  background: var(--surface);
+  border: 1px solid var(--shared-border);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
 .shift-schedule-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-.shift-schedule-item { padding: 12px; border-radius: var(--radius-md); border: 2px solid var(--border); background: var(--input-bg); color: var(--text-main); font-size: 14px; font-weight: 900; direction: ltr; display: flex; justify-content: space-between; align-items: center; }
+.shift-schedule-item { padding: 12px 13px; border-radius: var(--radius-md); border: 2px solid var(--border); background: var(--input-bg); color: var(--text-main); display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 900; direction: ltr; }
 .shift-schedule-item.current { border-color: var(--early); background: var(--early-bg); color: var(--early); }
 </style>
 </head>
@@ -459,11 +521,11 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
 <div id="shift-modal" class="modal-overlay">
   <div class="modal-box">
     <h3>جدول الشفتات التلقائي (صالة 4)</h3>
-    <p>يتم التحويل بين الشفتات تلقائياً وإلزامياً عند انتهاء كل شفت مع ترحيل الباصات النشطة وتصفير سجل المغادرة والمحذوفات:</p>
+    <p>يتم التحويل بين الشفتات تلقائياً وإلزامياً عند (:45) مع ترحيل الباصات النشطة وتصفير سجل المغادرة والمحذوفات:</p>
     <div class="shift-schedule-list">
-      <div id="sched-A" class="shift-schedule-item"><span>Shift A</span><span>06:30 - 14:30</span></div>
-      <div id="sched-B" class="shift-schedule-item"><span>Shift B</span><span>14:30 - 22:30</span></div>
-      <div id="sched-C" class="shift-schedule-item"><span>Shift C</span><span>22:30 - 06:30</span></div>
+      <div id="sched-A" class="shift-schedule-item"><span>Shift A</span><span>05:45 - 13:45</span></div>
+      <div id="sched-B" class="shift-schedule-item"><span>Shift B</span><span>13:45 - 21:45</span></div>
+      <div id="sched-C" class="shift-schedule-item"><span>Shift C</span><span>21:45 - 05:45</span></div>
     </div>
     <button class="btn-notif" style="margin-bottom:0;" onclick="document.getElementById('shift-modal').style.display='none'">حسناً</button>
   </div>
@@ -503,31 +565,50 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
   </div>
 </div>
 
-<!-- نافذة إضافة رحلة مشتركة على الباص -->
+<!-- نافذة إضافة رحلة مشتركة (خطوتين: اختيار الصالة أولاً ثم تسجيل الرحلة) -->
 <div id="shared-flight-modal" class="modal-overlay">
   <div class="modal-box">
-    <h3>إضافة رحلة مشتركة</h3>
-    <p id="shared-modal-sub">أدخل بيانات الرحلة المشتركة على هذا الباص:</p>
-    <div class="form-grid" style="text-align:right; margin-bottom:16px;">
-      <div class="form-field">
-        <label for="shared-flight-input">رقم الرحلة المشتركة</label>
-        <input id="shared-flight-input" class="form-input flight-upper-input" lang="en" dir="ltr" placeholder="XY456" maxlength="14" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off">
-      </div>
-      <div class="form-field">
-        <label for="shared-time-input">وقت إقلاع المشتركة (24 ساعة)</label>
-        <input id="shared-time-input" type="text" inputmode="numeric" maxlength="5" placeholder="مثال: 15:30" class="form-input" autocomplete="off">
-      </div>
-      <div class="form-field">
-        <label for="shared-pax-input">عدد ركاب المشتركة</label>
-        <input id="shared-pax-input" type="number" min="1" max="150" inputmode="numeric" placeholder="مثال: 15" class="form-input" autocomplete="off">
-      </div>
+    <div class="modal-head-row">
+      <h3>إضافة رحلة مشتركة</h3>
+      <button type="button" class="modal-close-x" onclick="closeSharedFlightModal()" aria-label="إغلاق">✕</button>
     </div>
-    <button class="btn-notif" onclick="saveSharedFlight()">حفظ الرحلة المشتركة ✓</button>
-    <button style="background:transparent; border-color:transparent; color:var(--text-muted); margin-bottom:0;" onclick="document.getElementById('shared-flight-modal').style.display='none'">إلغاء الأمر</button>
+
+    <!-- الخطوة 1: اختيار الصالة -->
+    <div id="shared-step-terminal">
+      <p id="shared-modal-sub">اختر صالة الرحلة المشتركة:</p>
+      <button type="button" class="btn-terminal-choice" onclick="selectSharedTerminal('صالة 4')">صالة 4</button>
+      <button type="button" class="btn-terminal-choice" onclick="selectSharedTerminal('صالة 1')">صالة 1</button>
+      <button type="button" class="btn-terminal-choice" onclick="selectSharedTerminal('صالة الحجاج')">صالة الحجاج</button>
+      <button type="button" style="background:transparent; border-color:transparent; color:var(--text-muted); margin-bottom:0;" onclick="closeSharedFlightModal()">إلغاء الأمر</button>
+    </div>
+
+    <!-- الخطوة 2: تسجيل بيانات الرحلة المشتركة -->
+    <div id="shared-step-form" style="display:none;">
+      <div class="selected-term-bar">
+        <span>الصالة المختارة: <b id="shared-selected-terminal-label">—</b></span>
+        <button type="button" class="btn-change-term" onclick="backToSharedTerminalStep()">تغيير</button>
+      </div>
+      <div class="form-grid" style="text-align:right; margin-bottom:16px;">
+        <div class="form-field">
+          <label for="shared-flight-input">رقم الرحلة المشتركة</label>
+          <input id="shared-flight-input" class="form-input flight-upper-input" lang="en" dir="ltr" placeholder="XY456" maxlength="14" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="shared-time-input">وقت إقلاع المشتركة (24 ساعة)</label>
+          <input id="shared-time-input" type="text" inputmode="numeric" maxlength="5" placeholder="مثال: 15:30" class="form-input" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label for="shared-pax-input">عدد ركاب المشتركة</label>
+          <input id="shared-pax-input" type="number" min="1" max="150" inputmode="numeric" placeholder="مثال: 15" class="form-input" autocomplete="off">
+        </div>
+      </div>
+      <button type="button" class="btn-notif" onclick="saveSharedFlight()">حفظ الرحلة المشتركة ✓</button>
+      <button type="button" style="background:transparent; border-color:transparent; color:var(--text-muted); margin-bottom:0;" onclick="closeSharedFlightModal()">إلغاء الأمر</button>
+    </div>
   </div>
 </div>
 
-<!-- الهيدر العصري الجديد بصورة المطار المتدرجة -->
+<!-- الهيدر العصري الجديد بصورة المستخدم المتدرجة -->
 <header class="hero-header">
   <div class="hero-inner">
     <div class="hero-top-row">
@@ -552,7 +633,7 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
           منطقة الفرز صالة 4
         </span>
         <span id="active-shift-badge" class="shift-badge-header" onclick="openShiftInfoModal()" title="جدول الشفتات التلقائي">Shift</span>
-        <span id="overlap-badge" class="overlap-pill">ساعة تسليم</span>
+        <span id="overlap-badge" class="overlap-pill">قرب التسليم</span>
       </div>
     </div>
 
@@ -623,18 +704,21 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
     </details>
   </div>
 
-  <!-- 2. تبويب الرحلات: الملخص المختصر السريع (بديل زر الخطوط السابق) -->
+  <!-- 2. تبويب الرحلات: الملخص المختصر السريع مع التمييز الأخضر بالضغط -->
   <div id="tab-flights" class="tab-view">
     <section class="panel" style="padding:14px 12px;">
       <div class="panel-header">
         <h2>ملخص الرحلات النشطة</h2>
-        <span class="panel-badge" id="compact-count-badge">0 رحلة</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" id="btn-clear-yard-checks" class="clear-checks-pill" onclick="clearAllYardChecks()">مسح التحديد</button>
+          <span class="panel-badge" id="compact-count-badge">0 رحلة</span>
+        </div>
       </div>
       <div id="compact-flights-list" class="compact-list"></div>
     </section>
   </div>
 
-  <!-- 3. تبويب التقارير: التقارير اليومية الرسمية كما كانت مرتبة -->
+  <!-- 3. تبويب التقارير: التقارير اليومية الرسمية -->
   <div id="tab-reports" class="tab-view">
     <section class="panel" style="padding:16px 14px;">
       <div class="panel-header">
@@ -678,7 +762,7 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
     </section>
   </div>
 
-  <!-- 4. تبويب المزيد: أدوات مساندة واضحة وبسيطة بدون تشتيت -->
+  <!-- 4. تبويب المزيد -->
   <div id="tab-more" class="tab-view">
     <section class="panel" style="padding:16px 14px;">
       <div class="panel-header">
@@ -691,7 +775,7 @@ details.bus-card.normal { border-right: 1px solid var(--border); }
             <span class="more-icon-box"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></span>
             <div class="more-item-text">
               <b>جدول الشفتات التلقائي</b>
-              <span>التبديل التلقائي وترحيل الباصات كل 8 ساعات</span>
+              <span>التحويل التلقائي للشفتات عند 05:45 / 13:45 / 21:45</span>
             </div>
           </div>
           <span id="more-shift-val" class="more-item-badge" style="direction:ltr;">Shift</span>
@@ -839,6 +923,13 @@ function getValidExtras(b) {
   return Array.isArray(b.extra)
     ? b.extra.filter(x => x && typeof x === 'object' && x.flight && Number.isFinite(Number(x.pax)) && Number(x.pax) > 0)
     : [];
+}
+
+function terminalEn(t) {
+  if (t === 'صالة 4') return 'T4';
+  if (t === 'صالة 1') return 'T1';
+  if (t === 'صالة الحجاج') return 'Hajj Terminal';
+  return t ? String(t) : '';
 }
 
 // ----------------- نظام التنقل بين التبويبات وفتح نافذة التسجيل -----------------
@@ -1100,18 +1191,21 @@ function requireInsideGeofence() {
 const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 function parts(d){return Object.fromEntries(fmt.formatToParts(d).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]))}
 
-// حساب الشفت الإلزامي الحالي وبداية فترته الرسمية (A: 06:30-14:30, B: 14:30-22:30, C: 22:30-06:30)
+// حساب الشفت الإلزامي الحالي وبداية فترته الرسمية الجديدة:
+// Shift A: 05:45 - 13:45 (345 - 825)
+// Shift B: 13:45 - 21:45 (825 - 1305)
+// Shift C: 21:45 - 05:45 (1305 - 1440 & 0 - 345)
 function getShiftWindowInfo(nowDate = new Date()) {
   const p = parts(nowDate);
   const tm = p.hour * 60 + p.minute;
-  if (tm >= 390 && tm < 870) {
-    return { shift: 'Shift A', startUtcMs: Date.UTC(p.year, p.month - 1, p.day, 6 - 3, 30, 0, 0) };
+  if (tm >= 345 && tm < 825) {
+    return { shift: 'Shift A', startUtcMs: Date.UTC(p.year, p.month - 1, p.day, 5 - 3, 45, 0, 0) };
   }
-  if (tm >= 870 && tm < 1350) {
-    return { shift: 'Shift B', startUtcMs: Date.UTC(p.year, p.month - 1, p.day, 14 - 3, 30, 0, 0) };
+  if (tm >= 825 && tm < 1305) {
+    return { shift: 'Shift B', startUtcMs: Date.UTC(p.year, p.month - 1, p.day, 13 - 3, 45, 0, 0) };
   }
-  const startDay = tm >= 1350 ? p.day : p.day - 1;
-  return { shift: 'Shift C', startUtcMs: Date.UTC(p.year, p.month - 1, startDay, 22 - 3, 30, 0, 0) };
+  const startDay = tm >= 1305 ? p.day : p.day - 1;
+  return { shift: 'Shift C', startUtcMs: Date.UTC(p.year, p.month - 1, startDay, 21 - 3, 45, 0, 0) };
 }
 
 function getNextShiftName(curr) {
@@ -1125,6 +1219,44 @@ let activeShift = currentShiftWindow.shift;
 let lastNotifiedShiftStart = currentShiftWindow.startUtcMs;
 let lastPreEndAlertMin = -1;
 let lastOverlapAlertMin = -1;
+
+// ----------------- التحديد الأخضر الخفيف لتشييك الباصات في تبويب الرحلات -----------------
+let yardCheckedSet = new Set();
+try {
+  const savedShift = Number(localStorage.getItem('yardCheckedShiftStart') || 0);
+  if (savedShift === currentShiftWindow.startUtcMs) {
+    const arr = JSON.parse(localStorage.getItem('yardCheckedKeys') || '[]');
+    if (Array.isArray(arr)) yardCheckedSet = new Set(arr.map(String));
+  } else {
+    localStorage.setItem('yardCheckedShiftStart', String(currentShiftWindow.startUtcMs));
+    localStorage.setItem('yardCheckedKeys', '[]');
+  }
+} catch (e) {}
+
+function saveYardCheckedState() {
+  try {
+    localStorage.setItem('yardCheckedShiftStart', String(currentShiftWindow.startUtcMs));
+    localStorage.setItem('yardCheckedKeys', JSON.stringify([...yardCheckedSet]));
+  } catch (e) {}
+}
+
+function updateCompactClearBtn() {
+  const btn = $('btn-clear-yard-checks');
+  if (!btn) return;
+  if (yardCheckedSet.size > 0) {
+    btn.style.display = 'inline-block';
+    btn.textContent = `مسح التحديد (${yardCheckedSet.size})`;
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
+window.clearAllYardChecks = function() {
+  yardCheckedSet.clear();
+  saveYardCheckedState();
+  document.querySelectorAll('#compact-flights-list .is-checked-soft').forEach(el => el.classList.remove('is-checked-soft'));
+  updateCompactClearBtn();
+};
 
 // ----------------- محرك الإشعارات اللحظية الفائقة ومنع التجميد -----------------
 let audioCtx = null;
@@ -1241,7 +1373,7 @@ window.testOrEnableNotifications = function() {
   updateMorePanelStats();
 };
 
-// التبديل الإلزامي للشفت: ترحيل النشط وتصفير سجل المغادرة والمحذوفات للشفت المنتهي
+// التبديل الإلزامي للشفت عند 05:45 / 13:45 / 21:45
 function enforceAutoShiftHandover(notifyOnRollover = false) {
   const win = getShiftWindowInfo();
   const shiftChanged = (win.shift !== activeShift) || (win.startUtcMs !== currentShiftWindow.startUtcMs);
@@ -1251,6 +1383,11 @@ function enforceAutoShiftHandover(notifyOnRollover = false) {
   localStorage.setItem('activeShift', activeShift);
   const badge = $('active-shift-badge');
   if (badge) badge.textContent = activeShift;
+
+  if (shiftChanged) {
+    yardCheckedSet.clear();
+    saveYardCheckedState();
+  }
 
   let carriedCount = 0;
   let cleanedDoneCount = 0;
@@ -1392,16 +1529,29 @@ const svgPrint = '<svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6
 const svgClock = '<svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>';
 const svgUsers = '<svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>';
 
-function renderSharedRowsHtml(extras) {
+function renderSharedRowsHtml(extras, interactive = false) {
   if (!extras || !extras.length) return '';
-  return `<div class="shared-rows-wrap">` + extras.map(x => `
-    <div class="shared-flight-row">
-      <span class="shared-tag-pill">مشترك</span>
-      <span class="shared-flight-code">${esc(x.flight)}</span>
-      <span class="shared-time-pill">${svgClock}${esc(x.time || '--:--')}</span>
-      <span class="shared-pax-pill"><span>${x.pax} راكب</span>${svgUsers}</span>
-    </div>
-  `).join('') + `</div>`;
+  return `<div class="shared-rows-wrap">` + extras.map((x, idx) => {
+    const baseKey = x._chkKey || `ex:${x.flight}:${x.time || ''}:${x.pax}:${idx}`;
+    const tagKey = `${baseKey}:tag`;
+    const fltKey = `${baseKey}:flt`;
+    const paxKey = `${baseKey}:pax`;
+    const tagChk = interactive ? ` chk-tap${yardCheckedSet.has(tagKey) ? ' is-checked-soft' : ''}` : '';
+    const fltChk = interactive ? ` chk-tap${yardCheckedSet.has(fltKey) ? ' is-checked-soft' : ''}` : '';
+    const paxChk = interactive ? ` chk-tap${yardCheckedSet.has(paxKey) ? ' is-checked-soft' : ''}` : '';
+    const tagAttr = interactive ? ` data-chk-key="${esc(tagKey)}"` : '';
+    const fltAttr = interactive ? ` data-chk-key="${esc(fltKey)}"` : '';
+    const paxAttr = interactive ? ` data-chk-key="${esc(paxKey)}"` : '';
+    const termSub = x.terminal ? `<span class="shared-term-sub">${esc(x.terminal)}</span>` : '';
+    return `
+      <div class="shared-flight-row">
+        <span class="shared-tag-pill${tagChk}"${tagAttr}>مشترك${termSub}</span>
+        <span class="shared-flight-code${fltChk}"${fltAttr}>${esc(x.flight)}</span>
+        <span class="shared-time-pill">${svgClock}${esc(x.time || '--:--')}</span>
+        <span class="shared-pax-pill${paxChk}"${paxAttr}><span>${x.pax} راكب</span>${svgUsers}</span>
+      </div>
+    `;
+  }).join('') + `</div>`;
 }
 
 let toastTimer = null;
@@ -1517,23 +1667,51 @@ window.saveFlightEdit = function() {
   showToast('تم تعديل بيانات الرحلة والوقت بنجاح ✓');
 };
 
+// ----------------- نافذة إضافة رحلة مشتركة بخطوتين (اختيار الصالة أولاً) -----------------
 let pendingSharedBusId = null;
+let selectedSharedTerminal = null;
 
 window.openSharedFlightModal = function(busId) {
   if (!requireInsideGeofence()) return;
   const b = buses.find(x => String(x.id) === String(busId));
   if (!b || !isValidBusRecord(b)) return;
   pendingSharedBusId = b.id;
-  $('shared-modal-sub').textContent = `إضافة رحلة مشتركة على باص رحلة ${b.flight}:`;
+  selectedSharedTerminal = null;
+  $('shared-modal-sub').textContent = `اختر صالة الرحلة المشتركة على باص ${b.flight}:`;
   $('shared-flight-input').value = '';
   $('shared-time-input').value = '';
   $('shared-pax-input').value = '';
+  $('shared-step-terminal').style.display = 'block';
+  $('shared-step-form').style.display = 'none';
   $('shared-flight-modal').style.display = 'flex';
+};
+
+window.selectSharedTerminal = function(term) {
+  selectedSharedTerminal = term;
+  $('shared-selected-terminal-label').textContent = term;
+  $('shared-step-terminal').style.display = 'none';
+  $('shared-step-form').style.display = 'block';
   setTimeout(() => $('shared-flight-input').focus(), 100);
+};
+
+window.backToSharedTerminalStep = function() {
+  $('shared-step-form').style.display = 'none';
+  $('shared-step-terminal').style.display = 'block';
+};
+
+window.closeSharedFlightModal = function() {
+  $('shared-flight-modal').style.display = 'none';
+  pendingSharedBusId = null;
+  selectedSharedTerminal = null;
 };
 
 window.saveSharedFlight = function() {
   if (!requireInsideGeofence() || !pendingSharedBusId) return;
+  if (!selectedSharedTerminal) {
+    backToSharedTerminalStep();
+    showToast('اختر الصالة أولاً', true);
+    return;
+  }
   const b = buses.find(x => String(x.id) === String(pendingSharedBusId));
   if (!b || !isValidBusRecord(b)) return;
 
@@ -1545,12 +1723,12 @@ window.saveSharedFlight = function() {
   if (!time) { showToast('أدخل وقت الإقلاع بنظام 24 ساعة (مثال: 15:30)', true); return; }
   if (!Number.isInteger(pax) || pax < 1 || pax > 150) { showToast('تأكد من عدد ركاب الرحلة المشتركة', true); return; }
 
+  const savedTerminal = selectedSharedTerminal;
   if (!Array.isArray(b.extra)) b.extra = [];
-  b.extra.push({ flight, time, pax, departure: departure(time, created(b)), createdAt: Date.now() });
+  b.extra.push({ flight, time, pax, terminal: savedTerminal, departure: departure(time, created(b)), createdAt: Date.now() });
   db.ref('buses/' + b.id).set(b);
-  $('shared-flight-modal').style.display = 'none';
-  pendingSharedBusId = null;
-  showToast(`تمت إضافة الرحلة المشتركة ${flight} (${time} | ${pax} راكب) ✓`);
+  closeSharedFlightModal();
+  showToast(`تمت إضافة المشترك ${flight} (${savedTerminal} | ${time} | ${pax} راكب) ✓`);
 };
 
 let pendingDoneBusId = null;
@@ -1592,7 +1770,7 @@ async function generatePermit(b) {
     if (extras.length) {
       ctx.fillStyle = '#b45309';
       ctx.font = `bold ${Math.floor(canvas.height * 0.025)}px monospace`;
-      const sharedLine = 'Shared: ' + extras.map(x => `${x.flight} (${x.time || '--:--'} | ${x.pax} Pax)`).join(' , ');
+      const sharedLine = 'Shared: ' + extras.map(x => `${x.flight} (${x.terminal ? terminalEn(x.terminal) + ' | ' : ''}${x.time || '--:--'} | ${x.pax} Pax)`).join(' , ');
       ctx.fillText(sharedLine, canvas.width * 0.5, canvas.height * 0.67);
     }
 
@@ -1609,12 +1787,12 @@ async function generatePermit(b) {
 
 function busCard(b,i){
   const c=classification(b), extras=getValidExtras(b);
-  const sharedSummaryRows = renderSharedRowsHtml(extras);
+  const sharedSummaryRows = renderSharedRowsHtml(extras, false);
   let sharedManageHtml = '';
   if(extras.length) {
     sharedManageHtml = `<div style="margin-top:4px; font-size:12px; font-weight:900; color:var(--shared);">` + extras.map((x,j)=>`
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed var(--border); padding-bottom:6px; margin-bottom:6px;">
-        <span style="direction:ltr; text-align:right;">مشترك: ${esc(x.flight)} | STD: ${esc(x.time || '--:--')} | ${x.pax} راكب</span>
+        <span style="direction:ltr; text-align:right;">مشترك${x.terminal ? ` (${esc(x.terminal)})` : ''}: ${esc(x.flight)} | STD: ${esc(x.time || '--:--')} | ${x.pax} راكب</span>
         <span data-action="removeextra" data-id="${esc(b.id)}" data-index="${j}" style="color:var(--late); cursor:pointer; padding:2px 8px;">✕</span>
       </div>`).join('') + `</div>`;
   }
@@ -1740,10 +1918,24 @@ function render(){
 
   $('compact-flights-list').innerHTML = allActiveGroups.length ? allActiveGroups.map(g => {
     const b = g[0];
+    const gk = groupKey(b);
+    const cntKey = `cnt:${gk}`;
+    const fltKey = `flt:${gk}`;
+    const paxKey = `pax:${gk}`;
     const basePax = g.reduce((sum, x) => sum + Number(x.pax || 0), 0);
-    const allExtras = g.flatMap(x => getValidExtras(x));
-    const sharedRowsHtml = renderSharedRowsHtml(allExtras);
-    const paxDetail = g.length > 1 ? `تفصيل الباصات: <span style="direction:ltr; display:inline-block;">(${g.map(x => x.pax).join(' + ')})</span>` : '';
+    const allExtrasWithKeys = g.flatMap(bx =>
+      getValidExtras(bx).map((ex, idx) => ({
+        ...ex,
+        _chkKey: `ex:${bx.id}:${ex.createdAt || idx}:${ex.flight}`
+      }))
+    );
+    const sharedRowsHtml = renderSharedRowsHtml(allExtrasWithKeys, true);
+    const paxDetail = g.length > 1
+      ? `تفصيل الباصات: <span style="direction:ltr; display:inline-block;">(${g.map(x => {
+          const bk = `bus:${x.id}`;
+          return `<span class="chk-bus-num chk-tap${yardCheckedSet.has(bk) ? ' is-checked-soft' : ''}" data-chk-key="${esc(bk)}">${x.pax}</span>`;
+        }).join(' + ')})</span>`
+      : '';
     const hasLate = g.some(x => classification(x) === 'late');
     const hasEarly = !hasLate && g.every(x => classification(x) === 'early');
     const rowCls = hasLate ? 'late' : (hasEarly ? 'early' : '');
@@ -1752,10 +1944,10 @@ function render(){
 
     return `<div class="compact-row ${rowCls}">
       <div class="compact-row-main">
-        <span class="compact-bus-pill">${g.length} باص</span>
-        <span class="compact-flight-code">${esc(b.flight)}</span>
+        <span class="compact-bus-pill chk-tap${yardCheckedSet.has(cntKey) ? ' is-checked-soft' : ''}" data-chk-key="${esc(cntKey)}">${g.length} باص</span>
+        <span class="compact-flight-code chk-tap${yardCheckedSet.has(fltKey) ? ' is-checked-soft' : ''}" data-chk-key="${esc(fltKey)}">${esc(b.flight)}</span>
         <span class="compact-dep-time">${svgClock}${esc(b.time)}</span>
-        <span class="compact-pax-pill"><span>${basePax} راكب</span>${svgUsers}</span>
+        <span class="compact-pax-pill chk-tap${yardCheckedSet.has(paxKey) ? ' is-checked-soft' : ''}" data-chk-key="${esc(paxKey)}"><span>${basePax} راكب</span>${svgUsers}</span>
       </div>
       ${sharedRowsHtml}
       <div class="compact-sub-row">
@@ -1766,6 +1958,8 @@ function render(){
       </div>
     </div>`;
   }).join('') : '<div class="empty-msg">لا توجد رحلات نشطة حالياً في هذا الشفت.</div>';
+
+  updateCompactClearBtn();
 
   let filteredActive = allActive;
   if(currentFilter === 'late') filteredActive = allActive.filter(b => classification(b) === 'late');
@@ -1791,7 +1985,7 @@ function render(){
     const b = g[0];
     const basePax = g.reduce((a,x)=>a+Number(x.pax||0),0);
     const allExtras = g.flatMap(x => getValidExtras(x));
-    const headerSharedRows = renderSharedRowsHtml(allExtras);
+    const headerSharedRows = renderSharedRowsHtml(allExtras, false);
     const hasLate = g.some(x => classification(x) === 'late');
     const remMs = dep(b) - Date.now();
     const isUrgent = remMs > 0 && remMs <= 7200000;
@@ -1830,7 +2024,7 @@ function render(){
     const remSec = Math.max(0, 60 - elapsedSec);
     const recentClass = isRecent ? 'recent-depart' : '';
     const extras = getValidExtras(b);
-    const doneSharedRows = renderSharedRowsHtml(extras);
+    const doneSharedRows = renderSharedRowsHtml(extras, false);
 
     const cardTone = reason === 'deleted' ? 'late' : (reason === 'expired' ? 'expired' : 'early');
     const badgeLabel = reason === 'deleted' ? 'محذوف ▾' : (reason === 'expired' ? 'تلقائي 59د ▾' : 'مغادر ▾');
@@ -1877,17 +2071,19 @@ function tick(){
   const p = parts(new Date());
   const tm = p.hour * 60 + p.minute;
 
-  const isOverlap = (tm >= 330 && tm < 390) || (tm >= 810 && tm < 870) || (tm >= 1290 && tm < 1350);
+  // إظهار شارة "قرب التسليم" قبل انتهاء الشفت بـ 30 دقيقة (05:15-05:45 | 13:15-13:45 | 21:15-21:45)
+  const isOverlap = (tm >= 315 && tm < 345) || (tm >= 795 && tm < 825) || (tm >= 1275 && tm < 1305);
   const ob = $('overlap-badge');
   if (ob) ob.style.display = isOverlap ? 'inline-block' : 'none';
 
-  if ((tm === 330 || tm === 810 || tm === 1290) && lastOverlapAlertMin !== tm && activeShift) {
+  if ((tm === 315 || tm === 795 || tm === 1275) && lastOverlapAlertMin !== tm && activeShift) {
     lastOverlapAlertMin = tm;
-    sendNativeNotification('بداية ساعة التسليم والتداخل 🔄', `بدأت فترة تسليم واستلام النوبة بين ${activeShift} و ${getNextShiftName(activeShift)}.`);
-    showToast('🔄 بدأت ساعة التسليم والتداخل بين الشفتين');
+    sendNativeNotification('بداية التحضير لتسليم الشفت 🔄', `متبقي 30 دقيقة على تسليم ${activeShift} إلى ${getNextShiftName(activeShift)}.`);
+    showToast('🔄 متبقي 30 دقيقة على تسليم الشفت');
   }
 
-  if ((tm === 375 || tm === 855 || tm === 1335) && lastPreEndAlertMin !== tm && activeShift) {
+  // تنبيه قبل النهاية بـ 15 دقيقة (05:30 | 13:30 | 21:30)
+  if ((tm === 330 || tm === 810 || tm === 1290) && lastPreEndAlertMin !== tm && activeShift) {
     lastPreEndAlertMin = tm;
     sendNativeNotification(`تنبيه نهاية ${activeShift} ⏳`, `متبقي 15 دقيقة على التحويل التلقائي إلى ${getNextShiftName(activeShift)}.`);
     showToast(`⏳ متبقي 15 دقيقة على نهاية ${activeShift}`);
@@ -1924,7 +2120,8 @@ function generateStatusReportText(shiftBuses){
       lines.push(`${busCountLabel} | Flight: ${f.flight} | STD: ${f.time} | Pax: ${basePax}${paxBreakdown}`);
       const allEx = g.flatMap(b => getValidExtras(b));
       for (const x of allEx) {
-        lines.push(`   + Shared | Flight: ${x.flight} | STD: ${x.time || '--:--'} | Pax: ${x.pax}`);
+        const termTag = x.terminal ? ` (${terminalEn(x.terminal)})` : '';
+        lines.push(`   + Shared${termTag} | Flight: ${x.flight} | STD: ${x.time || '--:--'} | Pax: ${x.pax}`);
       }
     }
   }
@@ -1957,7 +2154,8 @@ function generateSiteFlightsText(shiftBuses){
           const ex = getValidExtras(b);
           lines.push('- Bus ' + (i+1) + ': ' + b.pax + ' Pax');
           ex.forEach(x => {
-            lines.push(`   + Shared: ${x.flight} | STD: ${x.time || '--:--'} | ${x.pax} Pax`);
+            const termTag = x.terminal ? ` (${terminalEn(x.terminal)})` : '';
+            lines.push(`   + Shared${termTag}: ${x.flight} | STD: ${x.time || '--:--'} | ${x.pax} Pax`);
           });
         });
       }
@@ -2164,7 +2362,13 @@ function action(e){
     broadcastInstantBusAlert(newBus);
     db.ref('buses/' + newBus.id).set(newBus); showToast('تم إضافة باص للرحلة ' + b.flight + ' ✓'); return;
   }
-  else if(a==='removeextra'){ if(!confirm('حذف الرحلة المشتركة؟'))return; if(Array.isArray(b.extra)) b.extra.splice(Number(btn.dataset.index),1); showToast('تم حذف المشترك ✓'); }
+  else if(a==='removeextra'){
+    if(!confirm('حذف الرحلة المشتركة؟'))return;
+    const validExtras = getValidExtras(b);
+    validExtras.splice(Number(btn.dataset.index), 1);
+    b.extra = validExtras;
+    showToast('تم حذف المشترك ✓');
+  }
   else if(a==='done'){ pendingDoneBusId = b.id; $('dest-modal').style.display = 'flex'; return; }
   else if(a==='restore'){
     if (dep(b) - Date.now() < AUTO_ARCHIVE_BEFORE_STD_MS) {
@@ -2190,6 +2394,23 @@ function action(e){
   }
   db.ref('buses/' + b.id).set(b);
 }
+
+// التحديد الأخضر الخفيف بالضغط في تبويب الرحلات (محلي لكل جوال ولا يغيّر شكل البطاقات)
+$('compact-flights-list').addEventListener('click', (e) => {
+  const target = e.target.closest('[data-chk-key]');
+  if (!target) return;
+  const key = target.dataset.chkKey;
+  if (!key) return;
+  if (yardCheckedSet.has(key)) {
+    yardCheckedSet.delete(key);
+    target.classList.remove('is-checked-soft');
+  } else {
+    yardCheckedSet.add(key);
+    target.classList.add('is-checked-soft');
+  }
+  saveYardCheckedState();
+  updateCompactClearBtn();
+});
 
 $('active').addEventListener('click',action);
 $('done').addEventListener('click',action);
